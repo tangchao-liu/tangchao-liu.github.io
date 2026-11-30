@@ -1,0 +1,3849 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[    146698,       3839]
+NotebookOptionsPosition[    134710,       3660]
+NotebookOutlinePosition[    135134,       3677]
+CellTagsIndexPosition[    135091,       3674]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["\<\
+ADM energy and angular momentum of the Schwarzschild solution \
+\>", "Title",
+ CellChangeTimes->{{3.996119799770116*^9, 
+  3.996119861853709*^9}},ExpressionUUID->"f245b65b-0aa7-4978-9f93-\
+e3db992793e5"],
+
+Cell["\<\
+Author: Tangchao Liu
+Email: tangchaoliu4@gmail.com
+Date: August 29, 2026\
+\>", "Subtitle",
+ CellChangeTimes->{{3.9961198700420647`*^9, 3.9961199157942333`*^9}, {
+  3.99611995454285*^9, 3.996119969657074*^9}, {4.004996523257699*^9, 
+  4.00499653546449*^9}},ExpressionUUID->"f5891d80-9aa3-41c6-91d6-\
+2de91b4868d7"],
+
+Cell[TextData[{
+ "This notebook computes the on-shell Hamiltonian\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubsuperscriptBox[
+          StyleBox["H", "TI"], 
+          StyleBox["G", "TI"], 
+          RowBox[{
+            StyleBox["o", "TI"], 
+            StyleBox["s", "TI"]}]], "\[LongEqual]", 
+         FractionBox["1", 
+          RowBox[{"8", "\[Pi]"}]], 
+         SubscriptBox["\[ContourIntegral]", 
+          SubscriptBox[
+           StyleBox["S", "TI"], 
+           StyleBox["t", "TI"]]], 
+         RowBox[{"[", 
+           RowBox[{
+             SuperscriptBox[
+              StyleBox["r", "TI"], 
+              StyleBox["i", "TI"]], 
+             SuperscriptBox[
+              StyleBox["N", "TI"], 
+              StyleBox["j", "TI"]], 
+             RowBox[{"(", 
+               RowBox[{
+                 SubscriptBox[
+                  StyleBox["K", "TI"], 
+                  RowBox[{
+                    StyleBox["i", "TI"], 
+                    StyleBox["j", "TI"]}]], "-", 
+                 StyleBox["K", "TI"], 
+                 SubscriptBox["\[Gamma]", 
+                  RowBox[{
+                    StyleBox["i", "TI"], 
+                    StyleBox["j", "TI"]}]]}], ")"}], "-", 
+             StyleBox["N", "TI"], 
+             RowBox[{"(", 
+               RowBox[{
+                 StyleBox["k", "TI"], "-", 
+                 SubscriptBox[
+                  StyleBox["k", "TI"], "0"]}], ")"}]}], "]"}], 
+         SqrtBox["\[Sigma]"], 
+         SuperscriptBox[
+          StyleBox["d", "TI"], "2"], "\[Theta]"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "H_G^{os} = \\frac{1}{8 \\pi} \\oint_{S_t} [ r^i N^j (K_{ij} - K \
+\\gamma_{ij}) - N (k - k_0) ] \\sqrt{\\sigma} d^2 \\theta", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "97a0e176-e426-47ca-8530-261b6e09b20e"],
+ "\nfor the Schwarzschild solution\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["d", "TI"], 
+         SuperscriptBox[
+          StyleBox["s", "TI"], "2"], "\[LongEqual]", "-", 
+         RowBox[{"(", 
+           RowBox[{"1", "-", 
+             FractionBox[
+              RowBox[{"2", 
+                StyleBox["M", "TI"]}], 
+              StyleBox["r", "TI"]]}], ")"}], 
+         StyleBox["d", "TI"], 
+         SuperscriptBox[
+          StyleBox["t", "TI"], "2"], "+", 
+         SuperscriptBox[
+          RowBox[{"(", 
+            RowBox[{"1", "-", 
+              FractionBox[
+               RowBox[{"2", 
+                 StyleBox["M", "TI"]}], 
+               StyleBox["r", "TI"]]}], ")"}], "-1"], 
+         StyleBox["d", "TI"], 
+         SuperscriptBox[
+          StyleBox["r", "TI"], "2"], "+", 
+         SuperscriptBox[
+          StyleBox["r", "TI"], "2"], 
+         RowBox[{"(", 
+           RowBox[{
+             StyleBox["d", "TI"], 
+             SuperscriptBox["\[Theta]", "2"], "+", 
+             SuperscriptBox["sin", "2"], "\[Theta]", 
+             StyleBox["d", "TI"], 
+             SuperscriptBox["\[CurlyPhi]", "2"]}], ")"}]}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "ds^2 = -(1-\\frac{2M}{r}) dt^2 + (1-\\frac{2M}{r})^{-1} dr^2 + r^2 (d \
+\\theta^2 + \\sin^2 \\theta d \\varphi^2)", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "eacb57fd-d4c5-4d50-b637-5627772c3e1f"],
+ "\nin Schwarzschild coordinate ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"(", 
+         RowBox[{
+           StyleBox["t", "TI"], ",", 
+           StyleBox["r", "TI"], ",", "\[Theta]", ",", "\[CurlyPhi]"}], ")"}], 
+       TraditionalForm], "errors" -> {}, "input" -> "(t,r,\\theta, \\varphi)",
+      "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "d0e48524-48f2-48de-850e-d0b7821c2454"],
+ ". ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SubscriptBox["\[Gamma]", 
+        RowBox[{
+          StyleBox["i", "TI"], 
+          StyleBox["j", "TI"]}]], TraditionalForm], "errors" -> {}, "input" -> 
+     "\\gamma_{ij}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "32128452-2bc9-4aee-8e8f-e060c8eb3026"],
+ " and ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SubscriptBox[
+        StyleBox["K", "TI"], 
+        RowBox[{
+          StyleBox["i", "TI"], 
+          StyleBox["j", "TI"]}]], TraditionalForm], "errors" -> {}, "input" -> 
+     "K_{ij}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "9b9799f4-1dce-442e-a764-00dbe402f293"],
+ " are the induced metric and extrinsic curvature of ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox["\[CapitalSigma]", 
+          StyleBox["t", "TI"]], ":", "\[LongEqual]", 
+         RowBox[{"{", 
+           RowBox[{
+             StyleBox["t", "TI"], "\[LongEqual]", "const"}], "}"}]}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "\\Sigma_t := \\{ t = \\text{const} \\}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "dc261196-39a6-4065-a2ca-a7ac355d87f7"],
+ " as a spacelike 3-hypersurface embedded in the 4-spacetime. ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["N", "TI"], ", ", 
+         SuperscriptBox[
+          StyleBox["N", "TI"], 
+          StyleBox["i", "TI"]]}], TraditionalForm], "errors" -> {}, "input" -> 
+     "N,\\, N^i", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "66d971d6-54d1-44e1-aa7b-f097e700180b"],
+ " are the lapse and shift. ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SuperscriptBox[
+        StyleBox["r", "TI"], 
+        StyleBox["i", "TI"]], TraditionalForm], "errors" -> {}, "input" -> 
+     "r^i", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "e99819ca-1f3a-4870-96eb-4cb7edd44cef"],
+ " is the outward-directed spacelike unit normal of ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["S", "TI"], 
+          StyleBox["t", "TI"]], ":", "\[LongEqual]", 
+         SubscriptBox[
+          RowBox[{"{", 
+            RowBox[{
+              StyleBox["r", "TI"], "\[LongEqual]", 
+              StyleBox["R", "TI"], "\[LongEqual]", "const"}], "}"}], 
+          RowBox[{
+            StyleBox["R", "TI"], "\[Rule]", "\[Infinity]"}]]}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "S_t := \\{ r = R = \\text{const} \\}_{R \\rightarrow \\infty}", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "dbefe9b4-a29e-4e6c-b639-79cb4c95f16b"],
+ ", a 2-hypersurface embedded in ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SubscriptBox["\[CapitalSigma]", 
+        StyleBox["t", "TI"]], TraditionalForm], "errors" -> {}, "input" -> 
+     "\\Sigma_t", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "a206ea84-07f1-4ab2-9c86-84569757c7d3"],
+ ", with ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SubscriptBox["\[Sigma]", 
+        RowBox[{
+          StyleBox["A", "TI"], 
+          StyleBox["B", "TI"]}]], TraditionalForm], "errors" -> {}, "input" -> 
+     "\\sigma_{AB}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "611fcabd-2c71-45ad-a6fe-81463ceb6fcf"],
+ " being its induced metric, ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["k", "TI"], "\[LongEqual]", 
+         SubscriptBox[
+          StyleBox["D", "TI"], 
+          StyleBox["i", "TI"]], 
+         RowBox[{"[", "\[Gamma]", "]"}], 
+         SuperscriptBox[
+          StyleBox["r", "TI"], 
+          StyleBox["i", "TI"]]}], TraditionalForm], "errors" -> {}, "input" -> 
+     "k = D_i[\\gamma] r^i", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "3a413520-9584-4655-afb6-3792fb621723"],
+ " being the trace of its extrinsic curvature. ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SubscriptBox[
+        StyleBox["k", "TI"], "0"], TraditionalForm], "errors" -> {}, "input" -> 
+     "k_0", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "fa2523a0-4024-4a93-aeff-7560d1c31f83"],
+ " is the same quantity but only in the case of ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SubscriptBox[
+        StyleBox["S", "TI"], 
+        StyleBox["t", "TI"]], TraditionalForm], "errors" -> {}, "input" -> 
+     "S_t", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "14337cb8-66a0-4888-baa0-498833aceeed"],
+ " embedded in 3-Euclidean space. The sign convention for extrinsic curvature \
+follows that of Eric Poisson in his book <<A Relativist\[CloseCurlyQuote]s \
+Toolkit: the Mathematics of Black Hole Mechanics>>.\n\nThis notebook computes \
+",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SubsuperscriptBox[
+        StyleBox["H", "TI"], 
+        StyleBox["G", "TI"], 
+        RowBox[{
+          StyleBox["o", "TI"], 
+          StyleBox["s", "TI"]}]], TraditionalForm], "errors" -> {}, "input" -> 
+     "H_G^{os}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "7e76f124-ec93-49d6-97fd-91cc52eff23d"],
+ " for two choices of lapse and shift: (1) ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["N", "TI"], "\[LongEqual]", "1"}], TraditionalForm], 
+     "errors" -> {}, "input" -> "N=1", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "8539c260-9dac-4cdc-b264-36f314768788"],
+ ", ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SuperscriptBox[
+          StyleBox["N", "TI"], 
+          StyleBox["i", "TI"]], "\[LongEqual]", "0"}], TraditionalForm], 
+     "errors" -> {}, "input" -> "N^i=0", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "e8ff6337-0062-488b-85e5-5e55f9eaa32a"],
+ ", (2) ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["N", "TI"], "\[LongEqual]", "0", ", ", 
+         SuperscriptBox[
+          StyleBox["N", "TI"], 
+          StyleBox["i", "TI"]], "\[LongEqual]", 
+         SuperscriptBox[
+          RowBox[{"(", 
+            SubscriptBox["\[PartialD]", "\[CurlyPhi]"], ")"}], 
+          StyleBox["i", "TI"]]}], TraditionalForm], "errors" -> {}, "input" -> 
+     "N=0,\\, N^i = (\\partial_\\varphi)^i", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "fff5fb24-285d-42a2-a052-a9887a7a8539"],
+ ", and verifies the constraint equations:\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["C", "TI"], "\[LongEqual]", 
+         SqrtBox["\[Gamma]"], 
+         RowBox[{"(", 
+           RowBox[{
+             SuperscriptBox["\[Null]", "3"], 
+             StyleBox["R", "TI"], "+", 
+             SuperscriptBox[
+              StyleBox["K", "TI"], 
+              RowBox[{
+                StyleBox["i", "TI"], 
+                StyleBox["j", "TI"]}]], 
+             SubscriptBox[
+              StyleBox["K", "TI"], 
+              RowBox[{
+                StyleBox["i", "TI"], 
+                StyleBox["j", "TI"]}]], "-", 
+             SuperscriptBox[
+              StyleBox["K", "TI"], "2"]}], ")"}], "\[LongEqual]", "0"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "C = \\sqrt{\\gamma} (^3R + K^{ij}K_{ij} - K^2) = 0", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "776b7ab8-c804-48f7-90a8-7290c6eebb12"],
+ ",\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["C", "TI"], 
+          StyleBox["i", "TI"]], "\[LongEqual]", "2", 
+         SubscriptBox["\[Gamma]", 
+          RowBox[{
+            StyleBox["i", "TI"], 
+            StyleBox["k", "TI"]}]], 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox[
+              StyleBox["K", "TI"], 
+              RowBox[{",", 
+                StyleBox["j", "TI"]}]], 
+             SuperscriptBox["\[Gamma]", 
+              RowBox[{
+                StyleBox["k", "TI"], 
+                StyleBox["j", "TI"]}]], "-", 
+             SuperscriptBox[
+              StyleBox["K", "TI"], 
+              RowBox[{
+                StyleBox["k", "TI"], 
+                StyleBox["j", "TI"]}]], 
+             SubscriptBox["\[Null]", 
+              RowBox[{"|", 
+                StyleBox["j", "TI"]}]]}], ")"}], "\[LongEqual]", "0"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "C_i = 2 \\gamma_{ik} (K_{,j} \\gamma^{kj} - K^{kj}{}_{|j}) = 0", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "d34a6d43-edad-4f24-9fe7-7d28fd7431f1"],
+ "\nin Hamiltonian formalism of General Relativity, in Schwarzschild \
+coordinate ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{"(", 
+         RowBox[{
+           StyleBox["t", "TI"], ",", 
+           StyleBox["r", "TI"], ",", "\[Theta]", ",", "\[CurlyPhi]"}], ")"}], 
+       TraditionalForm], "errors" -> {}, "input" -> "(t,r,\\theta, \\varphi)",
+      "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "b27fa686-fa6f-4777-8188-4560ae77210a"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.996119939260707*^9, 3.99612004678052*^9}, {
+  3.996120094659236*^9, 3.996120236200624*^9}, {3.996120268301302*^9, 
+  3.9961202997804317`*^9}, {3.9961203313370323`*^9, 3.9961205610872717`*^9}, {
+  3.996120617004581*^9, 
+  3.996120793172819*^9}},ExpressionUUID->"34f25d37-7349-4d54-b313-\
+8daa101bd481"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"<<", "xAct`xCoba`"}]], "Input",
+ CellLabel->"In[1]:=",ExpressionUUID->"fd5b0356-0327-46f0-a9cc-c341735bc1cc"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.9957705284922447`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"7575ecf2-fe50-4119-86c3-06ab340b4477"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Package xAct`xPerm`  version \"\>", 
+   "\[InvisibleSpace]", "\<\"1.2.3\"\>", "\[InvisibleSpace]", "\<\", \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"2015", ",", "8", ",", "23"}], "}"}]}],
+  SequenceForm["Package xAct`xPerm`  version ", "1.2.3", ", ", {2015, 8, 23}],
+  
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.995770528493021*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"a1a444b9-2d48-4f82-8d25-c99dda1756d1"],
+
+Cell[BoxData["\<\"CopyRight (C) 2003-2020, Jose M. Martin-Garcia, under the \
+General Public License.\"\>"], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.995770528494596*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"a5cb620f-4b9e-4e47-8a5c-39ac63befcdc"],
+
+Cell[BoxData["\<\"Connecting to external mac executable...\"\>"], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.995770528571911*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"800e34b2-07c7-431d-9624-53704c8719b5"],
+
+Cell[BoxData["\<\"Connection established.\"\>"], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.995770528609914*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"aff89236-a162-438c-a08e-5fda87fef81f"],
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.9957705286123867`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"349ad286-655e-4366-882e-fda8ac64d6a3"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Package xAct`xTensor`  version \"\>", 
+   "\[InvisibleSpace]", "\<\"1.2.0\"\>", "\[InvisibleSpace]", "\<\", \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"2021", ",", "10", ",", "17"}], "}"}]}],
+  SequenceForm[
+  "Package xAct`xTensor`  version ", "1.2.0", ", ", {2021, 10, 17}],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.9957705286131077`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"29d16185-7a4a-4f5d-baf2-4a8681079fc9"],
+
+Cell[BoxData["\<\"CopyRight (C) 2002-2021, Jose M. Martin-Garcia, under the \
+General Public License.\"\>"], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.995770528613636*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"02d5106f-f9b6-473e-9cbb-d74a28c2b00a"],
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.995770528766334*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"e74d447d-3604-45bf-aec1-1204e91dd3c4"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Package xAct`xCoba`  version \"\>", 
+   "\[InvisibleSpace]", "\<\"0.8.6\"\>", "\[InvisibleSpace]", "\<\", \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"{", 
+    RowBox[{"2021", ",", "2", ",", "28"}], "}"}]}],
+  SequenceForm["Package xAct`xCoba`  version ", "0.8.6", ", ", {2021, 2, 28}],
+  
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.995770528767095*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"b169e489-de4a-4983-a329-58f59283eb5e"],
+
+Cell[BoxData["\<\"CopyRight (C) 2005-2021, David Yllanes and Jose M. \
+Martin-Garcia, under the General Public License.\"\>"], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.995770528767623*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"b9484c00-0e99-46f4-90e6-9adcf2b8b6c3"],
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.9957705287808113`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"6d802fde-8694-451f-a5fe-97e960679ecb"],
+
+Cell[BoxData["\<\"These packages come with ABSOLUTELY NO WARRANTY; for \
+details type Disclaimer[]. This is free software, and you are welcome to \
+redistribute it under certain conditions. See the General Public License for \
+details.\"\>"], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.995770528781393*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"075b6f31-5061-49f9-b7be-a1d41e6dede8"],
+
+Cell[BoxData["\<\"------------------------------------------------------------\
+\"\>"], "Print",
+ CellChangeTimes->{3.995581229434938*^9, 3.995582609458604*^9, 
+  3.9955834356756077`*^9, 3.995586570105934*^9, 3.9955866574318132`*^9, 
+  3.9957703465677633`*^9, 3.995770528781993*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"2779c5d4-f7f1-44d3-9ecb-4a55ae5298b6"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["1. Preparation", "Section",
+ CellChangeTimes->{{3.995582308865768*^9, 
+  3.9955823141223917`*^9}},ExpressionUUID->"6b21e046-60d5-44ca-b518-\
+a4f910845ae2"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"DefManifold", "[", 
+  RowBox[{"sch", ",", "4", ",", 
+   RowBox[{"{", 
+    RowBox[{
+    "\[Mu]", ",", "\[Nu]", ",", "\[Rho]", ",", "\[Sigma]", ",", "\[Alpha]", 
+     ",", "\[Beta]", ",", "\[Kappa]", ",", "\[Lambda]"}], "}"}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"DefManifold", "[", 
+  RowBox[{"Sigma", ",", "3", ",", 
+   RowBox[{"{", 
+    RowBox[{"a", ",", "b", ",", "c", ",", "d", ",", "i", ",", "j", ",", "l"}],
+     "}"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.995581245335687*^9, 3.995581348921039*^9}, {
+  3.995582580655871*^9, 3.9955825807715273`*^9}},
+ CellLabel->"In[2]:=",ExpressionUUID->"c6dadca3-3d4c-4210-94fc-b2819471cda9"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefManifold", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"manifold \"\>", "\[InvisibleSpace]", "sch", 
+   "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefManifold, ": Defining ", 
+   "manifold ", $CellContext`sch, ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581354018435*^9, 3.995582610794384*^9, 
+  3.995583437013444*^9, 3.995586571455108*^9, 3.995586658751587*^9, 
+  3.9957703509202757`*^9, 3.99577052983283*^9},
+ CellLabel->
+  "During evaluation of \
+In[2]:=",ExpressionUUID->"5f07378a-7dc0-4f01-abdb-2d342536e8ce"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefVBundle", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"vbundle \"\>", "\[InvisibleSpace]", "Tangentsch",
+    "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefVBundle, ": Defining ", 
+   "vbundle ", $CellContext`Tangentsch, ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581354018435*^9, 3.995582610794384*^9, 
+  3.995583437013444*^9, 3.995586571455108*^9, 3.995586658751587*^9, 
+  3.9957703509202757`*^9, 3.9957705298335943`*^9},
+ CellLabel->
+  "During evaluation of \
+In[2]:=",ExpressionUUID->"73e24e51-32dd-4de8-9711-2833a9444f8b"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefManifold", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"manifold \"\>", "\[InvisibleSpace]", "Sigma", 
+   "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefManifold, ": Defining ", 
+   "manifold ", $CellContext`Sigma, ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581354018435*^9, 3.995582610794384*^9, 
+  3.995583437013444*^9, 3.995586571455108*^9, 3.995586658751587*^9, 
+  3.9957703509202757`*^9, 3.9957705298354273`*^9},
+ CellLabel->
+  "During evaluation of \
+In[2]:=",ExpressionUUID->"c0a0a980-85c3-4556-8d18-0c1eb1f65b49"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefVBundle", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"vbundle \"\>", "\[InvisibleSpace]", 
+   "TangentSigma", "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefVBundle, ": Defining ", 
+   "vbundle ", $CellContext`TangentSigma, ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581354018435*^9, 3.995582610794384*^9, 
+  3.995583437013444*^9, 3.995586571455108*^9, 3.995586658751587*^9, 
+  3.9957703509202757`*^9, 3.995770529836081*^9},
+ CellLabel->
+  "During evaluation of \
+In[2]:=",ExpressionUUID->"552eedad-ad5b-4f70-a3ac-0d727c2fbd8a"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"DefTensor", "[", 
+  RowBox[{
+   RowBox[{"rs", "[", "]"}], ",", "Sigma", ",", 
+   RowBox[{"PrintAs", "->", "\"\<r\>\""}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"DefTensor", "[", 
+  RowBox[{
+   RowBox[{"\[Theta]s", "[", "]"}], ",", "Sigma", ",", 
+   RowBox[{"PrintAs", "->", "\"\<\[Theta]\>\""}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"DefTensor", "[", 
+  RowBox[{
+   RowBox[{"\[CurlyPhi]s", "[", "]"}], ",", "Sigma", ",", 
+   RowBox[{"PrintAs", "->", "\"\<\[CurlyPhi]\>\""}]}], "]"}]}], "Input",
+ CellLabel->"In[4]:=",ExpressionUUID->"9516f556-e838-4bbf-90d6-4ca06a910300"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"tensor \"\>", "\[InvisibleSpace]", 
+   RowBox[{"rs", "[", "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm["** ", xAct`xTensor`DefTensor, ": Defining ", "tensor ", 
+   $CellContext`rs[], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995770459591731*^9, 3.995770529852566*^9},
+ CellLabel->
+  "During evaluation of \
+In[4]:=",ExpressionUUID->"49f76abc-d049-4f51-a4a7-9a0ee539307d"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"tensor \"\>", "\[InvisibleSpace]", 
+   RowBox[{"\[Theta]s", "[", "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm["** ", xAct`xTensor`DefTensor, ": Defining ", "tensor ", 
+   $CellContext`\[Theta]s[], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995770459591731*^9, 3.995770529853479*^9},
+ CellLabel->
+  "During evaluation of \
+In[4]:=",ExpressionUUID->"f5319b3c-4c91-45f2-9139-4a9c68a06fd6"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"tensor \"\>", "\[InvisibleSpace]", 
+   RowBox[{"\[CurlyPhi]s", "[", "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm["** ", xAct`xTensor`DefTensor, ": Defining ", "tensor ", 
+   $CellContext`\[CurlyPhi]s[], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995770459591731*^9, 3.995770529855288*^9},
+ CellLabel->
+  "During evaluation of \
+In[4]:=",ExpressionUUID->"62efbff8-ad44-4096-904f-e7f6751c1839"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"DefChart", "[", 
+  RowBox[{"sphSch", ",", "sch", ",", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", "1", ",", "2", ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"t", "[", "]"}], ",", 
+     RowBox[{"r", "[", "]"}], ",", 
+     RowBox[{"\[Theta]", "[", "]"}], ",", 
+     RowBox[{"\[CurlyPhi]", "[", "]"}]}], "}"}], ",", 
+   RowBox[{"FormatBasis", "->", 
+    RowBox[{"{", 
+     RowBox[{"\"\<Partials\>\"", ",", "\"\<Differentials\>\""}], "}"}]}], ",", 
+   RowBox[{"ChartColor", "->", "Red"}]}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"DefChart", "[", 
+  RowBox[{"sphSig", ",", "Sigma", ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "2", ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"rs", "[", "]"}], ",", 
+     RowBox[{"\[Theta]s", "[", "]"}], ",", 
+     RowBox[{"\[CurlyPhi]s", "[", "]"}]}], "}"}], ",", 
+   RowBox[{"FormatBasis", "->", 
+    RowBox[{"{", 
+     RowBox[{"\"\<Partials\>\"", ",", "\"\<Differentials\>\""}], "}"}]}], ",", 
+   RowBox[{"ChartColor", "->", "Blue"}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.995581398813398*^9, 3.995581544962282*^9}, 
+   3.995582576716737*^9, {3.995586342319319*^9, 3.995586344624698*^9}, {
+   3.9957703397603188`*^9, 3.995770357652398*^9}, {3.995770399497405*^9, 
+   3.9957704558595324`*^9}},
+ CellLabel->"In[7]:=",ExpressionUUID->"b4ed486b-2f57-4b9f-9bcd-fc45eb3650bf"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefChart", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"chart \"\>", "\[InvisibleSpace]", "sphSch", 
+   "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xCoba`DefChart, ": Defining ", "chart ", $CellContext`sphSch, 
+   ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529868362*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"0ea0ee19-1352-4ccf-8e3e-a39ba64a0d36"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"coordinate scalar \"\>", "\[InvisibleSpace]", 
+   RowBox[{"t", "[", "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "coordinate scalar ", 
+   $CellContext`t[], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529869115*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"0b789e56-0a4d-420c-becd-e793b12e0608"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"coordinate scalar \"\>", "\[InvisibleSpace]", 
+   RowBox[{"r", "[", "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "coordinate scalar ", 
+   $CellContext`r[], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529870625*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"dfd8041f-0ca9-494e-b622-007092d191a7"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"coordinate scalar \"\>", "\[InvisibleSpace]", 
+   RowBox[{"\[Theta]", "[", "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "coordinate scalar ", 
+   $CellContext`\[Theta][], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529871161*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"f9234b73-c7c2-4bce-8a49-595b93ba7c01"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"coordinate scalar \"\>", "\[InvisibleSpace]", 
+   RowBox[{"\[CurlyPhi]", "[", "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "coordinate scalar ", 
+   $CellContext`\[CurlyPhi][], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.99577052987169*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"192a6ebc-f8f9-4226-bb1d-91753c040d83"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefMapping", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"mapping \"\>", "\[InvisibleSpace]", "sphSch", 
+   "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefMapping, ": Defining ", 
+   "mapping ", $CellContext`sphSch, ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529900284*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"f137ebbd-3020-4a7a-8c98-ba20319d3e06"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefMapping", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"inverse mapping \"\>", "\[InvisibleSpace]", 
+   "isphSch", "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefMapping, ": Defining ", 
+   "inverse mapping ", $CellContext`isphSch, ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529901101*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"71bc72b5-131d-4403-aa47-8e9db306b41a"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"mapping differential tensor \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"disphSch", "[", 
+    RowBox[{
+     RowBox[{"-", "\[FormalA]"}], ",", "isphSch\[Alpha]"}], "]"}], 
+   "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", 
+   "mapping differential tensor ", 
+   $CellContext`disphSch[-\[FormalA], $CellContext`isphSch\[Alpha]], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529919166*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"5693b38d-d905-4167-915f-70c79fd5c3f1"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"mapping differential tensor \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"dsphSch", "[", 
+    RowBox[{
+     RowBox[{"-", "\[Alpha]"}], ",", "sphSch\[FormalA]"}], "]"}], 
+   "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", 
+   "mapping differential tensor ", 
+   $CellContext`dsphSch[-$CellContext`\[Alpha], \
+$CellContext`sphSch\[FormalA]], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529921701*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"2955675d-5e33-4e1c-8f43-47cc824be817"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefBasis", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"basis \"\>", "\[InvisibleSpace]", "sphSch", 
+   "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"Coordinated basis.\"\>"}],
+  SequenceForm[
+  "** ", xAct`xCoba`DefBasis, ": Defining ", "basis ", $CellContext`sphSch, 
+   ". ", "Coordinated basis."],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.9957705299487743`*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"9aff3661-571f-4826-a81a-5646f20da764"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefCovD", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"parallel derivative \"\>", "\[InvisibleSpace]", 
+   RowBox[{"PDsphSch", "[", 
+    RowBox[{"-", "\[Alpha]"}], "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefCovD, ": Defining ", "parallel derivative ", 
+   $CellContext`PDsphSch[-$CellContext`\[Alpha]], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529949482*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"b293d2f0-1b7d-4c04-947a-4d89bea07fd4"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"vanishing torsion tensor \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"TorsionPDsphSch", "[", 
+    RowBox[{"\[Alpha]", ",", 
+     RowBox[{"-", "\[Beta]"}], ",", 
+     RowBox[{"-", "\[Kappa]"}]}], "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "vanishing torsion tensor ", 
+   $CellContext`TorsionPDsphSch[$CellContext`\[Alpha], -$CellContext`\[Beta], \
+-$CellContext`\[Kappa]], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529951779*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"ce66021b-ad09-4c9e-baaf-024b4342cc38"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"symmetric Christoffel tensor \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"ChristoffelPDsphSch", "[", 
+    RowBox[{"\[Alpha]", ",", 
+     RowBox[{"-", "\[Beta]"}], ",", 
+     RowBox[{"-", "\[Kappa]"}]}], "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", 
+   "symmetric Christoffel tensor ", 
+   $CellContext`ChristoffelPDsphSch[$CellContext`\[Alpha], -$CellContext`\
+\[Beta], -$CellContext`\[Kappa]], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529952553*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"1e5b2d72-cb36-4d93-a1eb-5bd9062813c3"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"vanishing Riemann tensor \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"RiemannPDsphSch", "[", 
+    RowBox[{
+     RowBox[{"-", "\[Alpha]"}], ",", 
+     RowBox[{"-", "\[Beta]"}], ",", 
+     RowBox[{"-", "\[Kappa]"}], ",", "\[Lambda]"}], "]"}], 
+   "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "vanishing Riemann tensor ", 
+   $CellContext`RiemannPDsphSch[-$CellContext`\[Alpha], \
+-$CellContext`\[Beta], -$CellContext`\[Kappa], $CellContext`\[Lambda]], ". ", 
+   ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.9957705299531507`*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"5eb5ee18-6453-4e48-ba0e-48281afcf7d8"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"vanishing Ricci tensor \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"RicciPDsphSch", "[", 
+    RowBox[{
+     RowBox[{"-", "\[Alpha]"}], ",", 
+     RowBox[{"-", "\[Beta]"}]}], "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "vanishing Ricci tensor ", 
+   $CellContext`RicciPDsphSch[-$CellContext`\[Alpha], -$CellContext`\[Beta]], 
+   ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529953826*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"e1d37f6b-fa85-4a77-a1c8-6e89e4b415b6"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"antisymmetric +1 density \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"etaUpsphSch", "[", 
+    RowBox[{"\[Alpha]", ",", "\[Beta]", ",", "\[Kappa]", ",", "\[Lambda]"}], 
+    "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "antisymmetric +1 density ", 
+   $CellContext`etaUpsphSch[$CellContext`\[Alpha], $CellContext`\[Beta], \
+$CellContext`\[Kappa], $CellContext`\[Lambda]], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529962513*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"638ff4d2-537b-41c4-a688-ffa003cd6fef"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"antisymmetric -1 density \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"etaDownsphSch", "[", 
+    RowBox[{
+     RowBox[{"-", "\[Alpha]"}], ",", 
+     RowBox[{"-", "\[Beta]"}], ",", 
+     RowBox[{"-", "\[Kappa]"}], ",", 
+     RowBox[{"-", "\[Lambda]"}]}], "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "antisymmetric -1 density ", 
+   $CellContext`etaDownsphSch[-$CellContext`\[Alpha], -$CellContext`\[Beta], \
+-$CellContext`\[Kappa], -$CellContext`\[Lambda]], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.9957705299633303`*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"6ab82c83-1658-4c2c-883e-ad84f3d9f18e"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefChart", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"chart \"\>", "\[InvisibleSpace]", "sphSig", 
+   "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xCoba`DefChart, ": Defining ", "chart ", $CellContext`sphSig, 
+   ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.9957705299638987`*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"1e77b595-96ff-4f78-8a37-99450232cc26"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefMapping", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"mapping \"\>", "\[InvisibleSpace]", "sphSig", 
+   "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefMapping, ": Defining ", 
+   "mapping ", $CellContext`sphSig, ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529964408*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"51b18291-bcea-46b9-992a-5a33b51b8ebc"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefMapping", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"inverse mapping \"\>", "\[InvisibleSpace]", 
+   "isphSig", "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefMapping, ": Defining ", 
+   "inverse mapping ", $CellContext`isphSig, ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529964921*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"cfa94c5e-ce1a-462e-8e87-83fe32d0c955"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"mapping differential tensor \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"disphSig", "[", 
+    RowBox[{
+     RowBox[{"-", "\[FormalE]"}], ",", "isphSiga"}], "]"}], 
+   "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", 
+   "mapping differential tensor ", 
+   $CellContext`disphSig[-\[FormalE], $CellContext`isphSiga], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529965452*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"50616af0-2402-4428-8422-0f3bdba9950d"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"mapping differential tensor \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"dsphSig", "[", 
+    RowBox[{
+     RowBox[{"-", "a"}], ",", "sphSig\[FormalE]"}], "]"}], 
+   "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", 
+   "mapping differential tensor ", 
+   $CellContext`dsphSig[-$CellContext`a, $CellContext`sphSig\[FormalE]], ". ",
+    ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529966045*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"51a64192-c61a-4e03-a779-e41eeedce378"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefBasis", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"basis \"\>", "\[InvisibleSpace]", "sphSig", 
+   "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"Coordinated basis.\"\>"}],
+  SequenceForm[
+  "** ", xAct`xCoba`DefBasis, ": Defining ", "basis ", $CellContext`sphSig, 
+   ". ", "Coordinated basis."],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.9957705299665737`*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"8a7b224e-287f-4e7f-9e58-71a24e17f4c6"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefCovD", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"parallel derivative \"\>", "\[InvisibleSpace]", 
+   RowBox[{"PDsphSig", "[", 
+    RowBox[{"-", "a"}], "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefCovD, ": Defining ", "parallel derivative ", 
+   $CellContext`PDsphSig[-$CellContext`a], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.9957705299671164`*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"af731027-f889-49ba-885c-eac1ad0a8c29"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"vanishing torsion tensor \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"TorsionPDsphSig", "[", 
+    RowBox[{"a", ",", 
+     RowBox[{"-", "b"}], ",", 
+     RowBox[{"-", "c"}]}], "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "vanishing torsion tensor ", 
+   $CellContext`TorsionPDsphSig[$CellContext`a, -$CellContext`b, \
+-$CellContext`c], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529969355*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"9972923e-a4bf-4355-b94c-381ed092fcab"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"symmetric Christoffel tensor \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"ChristoffelPDsphSig", "[", 
+    RowBox[{"a", ",", 
+     RowBox[{"-", "b"}], ",", 
+     RowBox[{"-", "c"}]}], "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", 
+   "symmetric Christoffel tensor ", 
+   $CellContext`ChristoffelPDsphSig[$CellContext`a, -$CellContext`b, \
+-$CellContext`c], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529978775*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"355224d2-847b-4ba7-a266-baff36bf3b6b"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"vanishing Riemann tensor \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"RiemannPDsphSig", "[", 
+    RowBox[{
+     RowBox[{"-", "a"}], ",", 
+     RowBox[{"-", "b"}], ",", 
+     RowBox[{"-", "c"}], ",", "d"}], "]"}], "\[InvisibleSpace]", "\<\". \"\>",
+    "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "vanishing Riemann tensor ", 
+   $CellContext`RiemannPDsphSig[-$CellContext`a, -$CellContext`b, \
+-$CellContext`c, $CellContext`d], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.9957705299795732`*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"09c824d7-7fca-4ae6-bd20-24c0ddaacbec"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"vanishing Ricci tensor \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"RicciPDsphSig", "[", 
+    RowBox[{
+     RowBox[{"-", "a"}], ",", 
+     RowBox[{"-", "b"}]}], "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "vanishing Ricci tensor ", 
+   $CellContext`RicciPDsphSig[-$CellContext`a, -$CellContext`b], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529980146*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"75e3ac29-838b-485b-9eda-92e960f05772"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"antisymmetric +1 density \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"etaUpsphSig", "[", 
+    RowBox[{"a", ",", "b", ",", "c"}], "]"}], 
+   "\[InvisibleSpace]", "\<\". \"\>", "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "antisymmetric +1 density ", 
+   $CellContext`etaUpsphSig[$CellContext`a, $CellContext`b, $CellContext`c], 
+   ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.9957705299806843`*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"3fb00764-5662-4f89-acad-f08b5d4b9500"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefTensor", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"antisymmetric -1 density \"\>", 
+   "\[InvisibleSpace]", 
+   RowBox[{"etaDownsphSig", "[", 
+    RowBox[{
+     RowBox[{"-", "a"}], ",", 
+     RowBox[{"-", "b"}], ",", 
+     RowBox[{"-", "c"}]}], "]"}], "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefTensor, ": Defining ", "antisymmetric -1 density ", 
+   $CellContext`etaDownsphSig[-$CellContext`a, -$CellContext`b, \
+-$CellContext`c], ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581546792418*^9, 3.995582610813277*^9, 
+  3.995583437041038*^9, 3.9955865714842587`*^9, 3.995586658777588*^9, 
+  3.9957704678109913`*^9, 3.995770529981234*^9},
+ CellLabel->
+  "During evaluation of \
+In[7]:=",ExpressionUUID->"25fb9125-9f31-4b8f-9451-68eb1c0b2760"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[BoxData[""], "Input",
+ CellChangeTimes->{{3.995581565388987*^9, 3.995581574039579*^9}, 
+   3.9955825715668297`*^9},
+ CellLabel->"In[9]:=",ExpressionUUID->"3c31c8e3-8cc3-4932-b4e1-6ebc4aefd7ac"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"DefConstantSymbol", "[", 
+  RowBox[{"mass", ",", 
+   RowBox[{"PrintAs", "->", "\"\<M\>\""}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.9955815934021797`*^9, 3.995581595892734*^9}, {
+  3.995581628354414*^9, 3.995581635868758*^9}},
+ CellLabel->"In[10]:=",ExpressionUUID->"4b26be05-e2a2-451d-82fa-37d81eb4e696"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefConstantSymbol", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"constant symbol \"\>", "\[InvisibleSpace]", 
+   "mass", "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefConstantSymbol, ": Defining ", 
+   "constant symbol ", $CellContext`mass, ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995581644882409*^9, 3.995582610948607*^9, 
+  3.9955834371760817`*^9, 3.995586571625692*^9, 3.995586658913103*^9, 
+  3.99577049087512*^9, 3.9957705299939137`*^9},
+ CellLabel->
+  "During evaluation of \
+In[10]:=",ExpressionUUID->"60b94ef4-99b5-47de-8767-79ce5ba691fc"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"$Assumptions", "=", 
+   RowBox[{"And", "[", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"t", "[", "]"}], "\[Element]", "Reals"}], ",", 
+     RowBox[{
+      RowBox[{"r", "[", "]"}], "\[Element]", "Reals"}], ",", 
+     RowBox[{
+      RowBox[{"\[Theta]", "[", "]"}], "\[Element]", "Reals"}], ",", 
+     RowBox[{
+      RowBox[{"\[CurlyPhi]", "[", "]"}], "\[Element]", "Reals"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"mass", ">", "0"}], ",", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"r", "[", "]"}], ">", 
+      RowBox[{"2", "mass"}]}], ",", "\[IndentingNewLine]", 
+     RowBox[{"0", "<", 
+      RowBox[{"\[Theta]", "[", "]"}], "<", "\[Pi]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"0", "<=", 
+      RowBox[{"\[CurlyPhi]", "[", "]"}], "<", 
+      RowBox[{"2", "\[Pi]"}]}], ",", "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"rs", "[", "]"}], ">", 
+      RowBox[{"2", "mass"}]}], ",", "\[IndentingNewLine]", 
+     RowBox[{"0", "<", 
+      RowBox[{"\[Theta]s", "[", "]"}], "<", "\[Pi]"}], ",", 
+     "\[IndentingNewLine]", 
+     RowBox[{"0", "<=", 
+      RowBox[{"\[CurlyPhi]s", "[", "]"}], "<", 
+      RowBox[{"2", "\[Pi]"}]}]}], "]"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.995581662688591*^9, 3.995581668923102*^9}, {
+  3.995586375353673*^9, 3.995586378127405*^9}, {3.9955864474383993`*^9, 
+  3.9955864596531773`*^9}},
+ CellLabel->"In[11]:=",ExpressionUUID->"54981950-cbb8-4292-b683-55930b479dd2"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"gMatrix", "=", 
+   RowBox[{"(", GridBox[{
+      {
+       RowBox[{"-", 
+        RowBox[{"(", 
+         RowBox[{"1", "-", 
+          FractionBox[
+           RowBox[{"2", "mass"}], 
+           RowBox[{"r", "[", "]"}]]}], ")"}]}], "0", "0", "0"},
+      {"0", 
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{"1", "-", 
+          FractionBox[
+           RowBox[{"2", "mass"}], 
+           RowBox[{"r", "[", "]"}]]}], ")"}], 
+        RowBox[{"-", "1"}]], "0", "0"},
+      {"0", "0", 
+       SuperscriptBox[
+        RowBox[{"r", "[", "]"}], "2"], "0"},
+      {"0", "0", "0", 
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{"r", "[", "]"}], "2"], 
+        SuperscriptBox[
+         RowBox[{"Sin", "[", 
+          RowBox[{"\[Theta]", "[", "]"}], "]"}], "2"]}]}
+     }], ")"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.99558167958209*^9, 3.99558175778876*^9}, {
+  3.995583378620604*^9, 3.995583389831603*^9}},
+ CellLabel->"In[12]:=",ExpressionUUID->"ce3ee93e-8e77-44cf-9b1c-ab17f7cdffb4"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"\[Gamma]Matrix", "=", 
+   RowBox[{"(", GridBox[{
+      {
+       SuperscriptBox[
+        RowBox[{"(", 
+         RowBox[{"1", "-", 
+          FractionBox[
+           RowBox[{"2", "mass"}], 
+           RowBox[{"rs", "[", "]"}]]}], ")"}], 
+        RowBox[{"-", "1"}]], "0", "0"},
+      {"0", 
+       SuperscriptBox[
+        RowBox[{"rs", "[", "]"}], "2"], "0"},
+      {"0", "0", 
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{"rs", "[", "]"}], "2"], 
+        SuperscriptBox[
+         RowBox[{"Sin", "[", 
+          RowBox[{"\[Theta]s", "[", "]"}], "]"}], "2"]}]}
+     }], ")"}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.995581771786165*^9, 3.99558180389861*^9}, {
+   3.995583395871673*^9, 3.995583397335909*^9}, {3.995586352934664*^9, 
+   3.995586357740219*^9}, 3.995586393495665*^9},
+ CellLabel->"In[13]:=",ExpressionUUID->"65fb2cc7-6112-4521-a943-94e228061031"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"gSch", "=", 
+   RowBox[{"CTensor", "[", 
+    RowBox[{"gMatrix", ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"-", "sphSch"}], ",", 
+       RowBox[{"-", "sphSch"}]}], "}"}], ",", "0"}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Gamma]Sig", "=", 
+   RowBox[{"CTensor", "[", 
+    RowBox[{"\[Gamma]Matrix", ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"-", "sphSig"}], ",", 
+       RowBox[{"-", "sphSig"}]}], "}"}], ",", "0"}], "]"}]}], ";"}]}], "Input",\
+
+ CellChangeTimes->{{3.995581878071645*^9, 3.995581924670451*^9}, {
+  3.9955819991388803`*^9, 3.995582011147607*^9}},
+ CellLabel->"In[14]:=",ExpressionUUID->"31bebd7c-bbb6-4d8b-b572-82c375b5918e"],
+
+Cell[BoxData[{
+ RowBox[{"SetCMetric", "[", 
+  RowBox[{"gSch", ",", "sphSch", ",", 
+   RowBox[{"SignatureOfMetric", "->", 
+    RowBox[{"{", 
+     RowBox[{"3", ",", "1", ",", "0"}], "}"}]}]}], 
+  "]"}], "\[IndentingNewLine]", 
+ RowBox[{"SetCMetric", "[", 
+  RowBox[{"\[Gamma]Sig", ",", "sphSig", ",", 
+   RowBox[{"SignatureOfMetric", "->", 
+    RowBox[{"{", 
+     RowBox[{"3", ",", "0", ",", "0"}], "}"}]}]}], "]"}]}], "Input",
+ CellChangeTimes->{{3.995582104645422*^9, 3.995582198154244*^9}},
+ CellLabel->"In[16]:=",ExpressionUUID->"a411cd48-467b-427e-a65b-19a5f04044bc"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"CDsch", "=", 
+   RowBox[{"CovDOfMetric", "[", "gSch", "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"CDsig", "=", 
+   RowBox[{"CovDOfMetric", "[", "\[Gamma]Sig", "]"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.995582212471239*^9, 3.995582268366292*^9}},
+ CellLabel->"In[18]:=",ExpressionUUID->"9e317f1e-7c27-4bff-a696-dfb746bca2b7"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2. Computations", "Section",
+ CellChangeTimes->{{3.995582326339034*^9, 
+  3.995582328955989*^9}},ExpressionUUID->"474f59f0-e5d6-4e9a-85c8-\
+6c5e9b811a0f"],
+
+Cell[TextData[{
+ "First, the quantities most relevant for the on-shell value of the \
+Hamiltonian\n(1)    ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["H", "TI"], 
+          StyleBox["G", "TI"]], "\[LongEqual]", 
+         FractionBox["1", 
+          RowBox[{"8", "\[Pi]"}]], 
+         SubscriptBox["\[ContourIntegral]", 
+          SubscriptBox[
+           StyleBox["S", "TI"], 
+           StyleBox["t", "TI"]]], 
+         RowBox[{"[", 
+           RowBox[{
+             SuperscriptBox[
+              StyleBox["r", "TI"], 
+              StyleBox["i", "TI"]], 
+             SuperscriptBox[
+              StyleBox["N", "TI"], 
+              StyleBox["j", "TI"]], 
+             RowBox[{"(", 
+               RowBox[{
+                 SubscriptBox[
+                  StyleBox["K", "TI"], 
+                  RowBox[{
+                    StyleBox["i", "TI"], 
+                    StyleBox["j", "TI"]}]], "-", 
+                 StyleBox["K", "TI"], 
+                 SubscriptBox["\[Gamma]", 
+                  RowBox[{
+                    StyleBox["i", "TI"], 
+                    StyleBox["j", "TI"]}]]}], ")"}], "-", 
+             StyleBox["N", "TI"], 
+             RowBox[{"(", 
+               RowBox[{
+                 StyleBox["k", "TI"], "-", 
+                 SubscriptBox[
+                  StyleBox["k", "TI"], "0"]}], ")"}]}], "]"}], 
+         SqrtBox["\[Sigma]"], 
+         SuperscriptBox[
+          StyleBox["d", "TI"], "2"], "\[Theta]"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "H_G = \\frac{1}{8 \\pi} \\oint_{S_t} [ r^i N^j (K_{ij} - K \
+\\gamma_{ij}) - N (k - k_0) ] \\sqrt{\\sigma} d^2 \\theta", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "9dd1e2b6-3827-43cb-a53f-1ffa92daecb3"],
+ "."
+}], "Text",
+ CellChangeTimes->{{3.995582355689861*^9, 3.9955823747015*^9}, {
+  3.995582530199424*^9, 3.9955825590250673`*^9}, {3.9955826273792*^9, 
+  3.9955826909478207`*^9}, {3.995582796422806*^9, 3.995582854810947*^9}, {
+  3.995583461250078*^9, 3.995583476189373*^9}, {3.9955841829003778`*^9, 
+  3.995584191198621*^9}},ExpressionUUID->"4bdbed3e-bd5d-4df4-aa07-\
+6e160c782fbe"],
+
+Cell[CellGroupData[{
+
+Cell["2.1. ADM mass", "Subsection",
+ CellChangeTimes->{{3.995584195332961*^9, 
+  3.995584200065626*^9}},ExpressionUUID->"a0024d37-fcd8-4294-8ea1-\
+a26ba95da2c7"],
+
+Cell[TextData[{
+ "Let\[CloseCurlyQuote]s first focus on zero shift, unit lapse, i.e., ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SuperscriptBox[
+          StyleBox["N", "TI"], 
+          StyleBox["i", "TI"]], "\[LongEqual]", "0", ", ", 
+         StyleBox["N", "TI"], "\[LongEqual]", "1"}], TraditionalForm], 
+     "errors" -> {}, "input" -> "N^i = 0,\\, N=1", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "0b3f9beb-ac0e-4c98-b3c0-1e2b6147cf77"],
+ ". I want to compute ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       StyleBox["k", "TI"], TraditionalForm], "errors" -> {}, "input" -> "k", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "50a231c5-b46b-4122-9fa3-b4f0b54f69cf"],
+ " in two ways\n(2)    ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["k", "TI"], "\[LongEqual]", 
+         SuperscriptBox[
+          StyleBox["r", "TI"], 
+          StyleBox["i", "TI"]], 
+         SubscriptBox["\[Null]", 
+          RowBox[{"|", 
+            StyleBox["i", "TI"]}]]}], TraditionalForm], "errors" -> {}, 
+     "input" -> "k = r^i {}_{| i}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "c654c3f9-1003-4396-af4b-526880726778"],
+ "    (easy for xCoba)\n(3)    ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["k", "TI"], "\[LongEqual]", 
+         UnderscriptBox["lim", 
+          RowBox[{
+            StyleBox["R", "TI"], "\[Rule]", "\[Infinity]"}], 
+          LimitsPositioning -> True], "Tr", 
+         RowBox[{"[", 
+           RowBox[{"diag", 
+             RowBox[{"(", 
+               RowBox[{
+                 SuperscriptBox[
+                  StyleBox["R", "TI"], "-2"], ",", 
+                 SuperscriptBox[
+                  StyleBox["R", "TI"], "-2"], 
+                 SuperscriptBox["csc", "2"], "\[Theta]"}], ")"}], 
+             RowBox[{"(", 
+               RowBox[{
+                 SubscriptBox[
+                  StyleBox["r", "TI"], 
+                  RowBox[{
+                    StyleBox["i", "TI"], "|", 
+                    StyleBox["j", "TI"]}]], 
+                 SubsuperscriptBox["\[Delta]", 
+                  StyleBox["A", "TI"], 
+                  StyleBox["i", "TI"]], 
+                 SubsuperscriptBox["\[Delta]", 
+                  StyleBox["B", "TI"], 
+                  StyleBox["j", "TI"]]}], ")"}]}], "]"}]}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "k = \\lim_{R \\rightarrow \\infty} \\text{Tr} [ \\text{diag}(R^{-2}, \
+R^{-2} \\csc^2 \\theta) (r_{i|j} \\delta^i_{A} \\delta^j_{B}) ]", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "c244e2b8-444f-44e2-8eb6-279b3241516a"],
+ "    (notice we have ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubsuperscriptBox[
+          StyleBox["e", "TI"], 
+          StyleBox["A", "TI"], 
+          StyleBox["i", "TI"]], "\[LongEqual]", 
+         SubsuperscriptBox["\[Delta]", 
+          StyleBox["A", "TI"], 
+          StyleBox["i", "TI"]]}], TraditionalForm], "errors" -> {}, "input" -> 
+     "e^i_{A} = \\delta^i_{A}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "129d1c7d-3345-4374-9760-c7673223f6d4"],
+ " for our choice of intrinsic coordinate of ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SubscriptBox[
+        StyleBox["S", "TI"], 
+        StyleBox["t", "TI"]], TraditionalForm], "errors" -> {}, "input" -> 
+     "S_t", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "597f52e1-fbc4-4455-81d6-6bc7ae5b3186"],
+ ". This should be computed with matrices.)"
+}], "Text",
+ CellChangeTimes->{
+  3.995584203333335*^9, {3.995584440945197*^9, 
+   3.995584443700479*^9}},ExpressionUUID->"52dddbb9-1d7c-4325-9118-\
+b9cdfc4ef201"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"The", " ", "radius", " ", "of", " ", 
+    SubscriptBox["S", "t"], " ", "embedded", " ", "in", " ", 
+    SubscriptBox["\[CapitalSigma]", "t"], " ", "that", " ", "tends", " ", 
+    "to", " ", "infinity"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"DefConstantSymbol", "[", 
+   RowBox[{"Rinf", ",", 
+    RowBox[{"PrintAs", "->", "\"\<R\>\""}]}], "]"}]}]], "Input",
+ CellChangeTimes->{{3.99558301369632*^9, 3.995583075132178*^9}},
+ CellLabel->"In[20]:=",ExpressionUUID->"67b516ef-8f9f-41f2-8152-f881af848da5"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"** \"\>", "\[InvisibleSpace]", "DefConstantSymbol", 
+   "\[InvisibleSpace]", "\<\": Defining \"\>", 
+   "\[InvisibleSpace]", "\<\"constant symbol \"\>", "\[InvisibleSpace]", 
+   "Rinf", "\[InvisibleSpace]", "\<\". \"\>", 
+   "\[InvisibleSpace]", "\<\"\"\>"}],
+  SequenceForm[
+  "** ", xAct`xTensor`DefConstantSymbol, ": Defining ", 
+   "constant symbol ", $CellContext`Rinf, ". ", ""],
+  Editable->False]], "Print",
+ CellChangeTimes->{3.995583082362043*^9, 3.995583437274429*^9, 
+  3.99558657172799*^9, 3.995586659013032*^9, 3.99577053009982*^9},
+ CellLabel->
+  "During evaluation of \
+In[20]:=",ExpressionUUID->"bb9683dc-4c8e-43d9-855c-c314aa6f459f"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Use", " ", "R", " ", "for", " ", "the", " ", "name", " ", "of", " ", 
+    "the", " ", "vector", " ", "r", " ", "as", " ", "unit", " ", "normal", 
+    " ", "of", " ", 
+    SubscriptBox["S", "t"], " ", "embedded", " ", "in", " ", 
+    SubscriptBox["\[CapitalSigma]", "t"]}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"R", "=", 
+    RowBox[{"CTensor", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        SuperscriptBox[
+         RowBox[{"(", 
+          RowBox[{"1", "-", 
+           FractionBox[
+            RowBox[{"2", "mass"}], 
+            RowBox[{"rs", "[", "]"}]]}], ")"}], 
+         RowBox[{"1", "/", "2"}]], ",", "0", ",", "0"}], "}"}], ",", 
+      RowBox[{"{", "sphSig", "}"}], ",", "0"}], "]"}]}], ";"}]}]], "Input",
+ CellChangeTimes->{{3.9955829051828737`*^9, 3.99558290616524*^9}, {
+   3.995583086130089*^9, 3.9955832208212*^9}, 3.995586404217023*^9},
+ CellLabel->"In[21]:=",ExpressionUUID->"d427edec-16d3-4665-9892-a0ce64a1796c"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Verify", " ", "that", " ", 
+    RowBox[{"it", "'"}], "s", " ", "a", " ", "unit", " ", "vector"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"\[Gamma]Sig", "[", 
+      RowBox[{
+       RowBox[{"-", "i"}], ",", 
+       RowBox[{"-", "j"}]}], "]"}], 
+     RowBox[{"R", "[", "i", "]"}], 
+     RowBox[{"R", "[", "j", "]"}]}], "//", "Simplify"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"\[Gamma]Sig", "[", 
+      RowBox[{"i", ",", "j"}], "]"}], 
+     RowBox[{"R", "[", 
+      RowBox[{"-", "i"}], "]"}], 
+     RowBox[{"R", "[", 
+      RowBox[{"-", "j"}], "]"}]}], "//", "Simplify"}]}]}]], "Input",
+ CellChangeTimes->{{3.995583229755525*^9, 3.995583289679971*^9}},
+ CellLabel->"In[22]:=",ExpressionUUID->"978f57d6-27ae-47dd-b669-9d7a42344aa6"],
+
+Cell[BoxData["1"], "Output",
+ CellChangeTimes->{{3.995583282326898*^9, 3.995583290110767*^9}, 
+   3.9955834372849913`*^9, 3.995586571743393*^9, 3.995586659029285*^9, 
+   3.995770530113563*^9},
+ CellLabel->"Out[22]=",ExpressionUUID->"1be721d8-01ce-492c-9bb8-47b7da94e2f8"],
+
+Cell[BoxData["1"], "Output",
+ CellChangeTimes->{{3.995583282326898*^9, 3.995583290110767*^9}, 
+   3.9955834372849913`*^9, 3.995586571743393*^9, 3.995586659029285*^9, 
+   3.9957705301230516`*^9},
+ CellLabel->"Out[23]=",ExpressionUUID->"a8558527-2158-423d-a213-a6ddfbdadd79"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Compute", " ", "k", " ", "by", " ", 
+    RowBox[{"Eq", ".", 
+     RowBox[{"(", "2", ")"}]}]}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"k", "=", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"CDsig", "[", 
+      RowBox[{"-", "i"}], "]"}], "@", 
+     RowBox[{"R", "[", "i", "]"}]}], "//", "Simplify"}]}]}]], "Input",
+ CellChangeTimes->{{3.995583482934495*^9, 3.995583520651063*^9}},
+ CellLabel->"In[24]:=",ExpressionUUID->"9da5ce76-eda8-4b5a-a08e-f4b191d08815"],
+
+Cell[BoxData[
+ RowBox[{"2", " ", 
+  SqrtBox[
+   FractionBox[
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "2"}], " ", 
+      InterpretationBox[
+       StyleBox["M",
+        ShowAutoStyles->False,
+        AutoSpacing->False],
+       $CellContext`mass,
+       Editable->False]}], "+", 
+     InterpretationBox[
+      StyleBox["r",
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`rs[],
+      Editable->False]}], 
+    SuperscriptBox[
+     InterpretationBox[
+      StyleBox["r",
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`rs[],
+      Editable->False], "3"]]]}]], "Output",
+ CellChangeTimes->{3.995583522475092*^9, 3.995586571764269*^9, 
+  3.9955866590484743`*^9, 3.9957705301372223`*^9},
+ CellLabel->"Out[24]=",ExpressionUUID->"3bbcdb0a-7443-4603-97c8-8377d7cfad21"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"k", "/.", 
+   RowBox[{"mass", "->", "0"}]}], "//", "Simplify"}], "\[IndentingNewLine]", 
+ RowBox[{"k", "/.", 
+  RowBox[{
+   RowBox[{"rs", "[", "]"}], "->", "Rinf"}]}]}], "Input",
+ CellChangeTimes->{{3.99558356694136*^9, 3.995583600189861*^9}, 
+   3.995586410275337*^9},
+ CellLabel->"In[25]:=",ExpressionUUID->"2c7fd37c-99cd-42e0-8273-07472d3588a9"],
+
+Cell[BoxData[
+ FractionBox["2", 
+  InterpretationBox[
+   StyleBox["r",
+    ShowAutoStyles->False,
+    AutoSpacing->False],
+   $CellContext`rs[],
+   Editable->False]]], "Output",
+ CellChangeTimes->{{3.995583591273014*^9, 3.99558360273036*^9}, 
+   3.995586571770098*^9, 3.995586659055711*^9, 3.9957705301411047`*^9},
+ CellLabel->"Out[25]=",ExpressionUUID->"065ac5f9-d522-42a7-9022-6e196ca24722"],
+
+Cell[BoxData[
+ RowBox[{"2", " ", 
+  SqrtBox[
+   FractionBox[
+    RowBox[{
+     RowBox[{
+      RowBox[{"-", "2"}], " ", 
+      InterpretationBox[
+       StyleBox["M",
+        ShowAutoStyles->False,
+        AutoSpacing->False],
+       $CellContext`mass,
+       Editable->False]}], "+", 
+     InterpretationBox[
+      StyleBox["R",
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`Rinf,
+      Editable->False]}], 
+    SuperscriptBox[
+     InterpretationBox[
+      StyleBox["R",
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`Rinf,
+      Editable->False], "3"]]]}]], "Output",
+ CellChangeTimes->{{3.995583591273014*^9, 3.99558360273036*^9}, 
+   3.995586571770098*^9, 3.995586659055711*^9, 3.995770530141839*^9},
+ CellLabel->"Out[26]=",ExpressionUUID->"4a55bc93-56b8-428a-8aaf-d9de669f9c60"]
+}, Open  ]],
+
+Cell[TextData[{
+ "If you trust this result without the verification (3), you can already \
+compute\n(4)    ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["H", "TI"], 
+          StyleBox["G", "TI"]], 
+         RowBox[{"[", 
+           SubscriptBox["\[PartialD]", 
+            StyleBox["t", "TI"]], "]"}], "\[LongEqual]", "-", 
+         FractionBox["1", 
+          RowBox[{"8", "\[Pi]"}]], 
+         UnderscriptBox["lim", 
+          RowBox[{
+            StyleBox["R", "TI"], "\[Rule]", "\[Infinity]"}], 
+          LimitsPositioning -> True], 
+         SubscriptBox["\[ContourIntegral]", 
+          SuperscriptBox[
+           StyleBox["S", "TI"], "2"]], 
+         RowBox[{"[", 
+           RowBox[{
+             FractionBox["2", 
+              StyleBox["R", "TI"]], 
+             RowBox[{"(", 
+               RowBox[{"1", "-", 
+                 FractionBox[
+                  StyleBox["M", "TI"], 
+                  StyleBox["R", "TI"]]}], ")"}], "+", 
+             StyleBox["O", "TI"], 
+             RowBox[{"(", 
+               FractionBox[
+                SuperscriptBox[
+                 StyleBox["M", "TI"], "3"], 
+                SuperscriptBox[
+                 StyleBox["R", "TI"], "3"]], ")"}], "-", 
+             FractionBox["2", 
+              StyleBox["R", "TI"]]}], "]"}], 
+         SuperscriptBox[
+          StyleBox["R", "TI"], "2"], "sin", "\[Theta]", 
+         StyleBox["d", "TI"], "\[Theta]", 
+         StyleBox["d", "TI"], "\[CurlyPhi]"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "H_{G}[\\partial_t] = -\\frac{1}{8 \\pi} \\lim_{R \\rightarrow \\infty} \
+\\oint_{S^2} [ \\frac{2}{R} (1 - \\frac{M}{R}) + O(\\frac{M^3}{R^3})  - \
+\\frac{2}{R}] R^2 \\sin \\theta d\\theta d\\varphi", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "245bc163-2a71-4e74-bb56-39d734cbee1a"],
+ ".\nThe result beautifully comes out as ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       StyleBox["M", "TI"], TraditionalForm], "errors" -> {}, "input" -> "M", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "f80eafc2-dba6-47a6-b528-d41edf4d54c9"],
+ " as expected. Now you see that the renormalization term ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SubscriptBox[
+        StyleBox["k", "TI"], "0"], TraditionalForm], "errors" -> {}, "input" -> 
+     "k_0", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "fac4fa21-4df7-4c9a-a06a-217830afe8c0"],
+ " is crucial to avoid divergence. "
+}], "Text",
+ CellChangeTimes->{{3.9955842431463637`*^9, 3.995584287759293*^9}, {
+  3.9955845309187593`*^9, 
+  3.995584599806677*^9}},ExpressionUUID->"605efd42-20f3-4374-b2c7-\
+512fb92964af"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Recompute", " ", 
+    FormBox[
+     TemplateBox[<|"boxes" -> FormBox[
+         StyleBox["k", "TI"], TraditionalForm], "errors" -> {}, "input" -> 
+       "k", "state" -> "Boxes"|>,
+      "TeXAssistantTemplate"],
+     TraditionalForm], " ", "via", " ", 
+    RowBox[{"Eq", ".", 
+     RowBox[{"(", "3", ")"}], "."}]}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"CDsig", "[", 
+     RowBox[{"-", "j"}], "]"}], "@", 
+    RowBox[{"R", "[", 
+     RowBox[{"-", "i"}], "]"}]}], "//", "Simplify"}]}]], "Input",
+ CellChangeTimes->{{3.995584638036282*^9, 3.995584683489766*^9}},
+ CellLabel->"In[27]:=",ExpressionUUID->"09691f95-e2ef-4411-a41b-a7032f1745d1"],
+
+Cell[BoxData[
+ InterpretationBox[
+  StyleBox[GridBox[{
+     {
+      StyleBox[GridBox[{
+         {
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "1"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 1} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "2"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 2} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "3"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 3} -> 0, "Tooltip"]& ]},
+         {
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "1"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {2, 1} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox[
+            SqrtBox[
+             RowBox[{
+              InterpretationBox[
+               StyleBox["r",
+                ShowAutoStyles->False,
+                AutoSpacing->False],
+               $CellContext`rs[],
+               Editable->False], " ", 
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{"-", "2"}], " ", 
+                 InterpretationBox[
+                  StyleBox["M",
+                   ShowAutoStyles->False,
+                   AutoSpacing->False],
+                  $CellContext`mass,
+                  Editable->False]}], "+", 
+                InterpretationBox[
+                 StyleBox["r",
+                  ShowAutoStyles->False,
+                  AutoSpacing->False],
+                 $CellContext`rs[],
+                 Editable->False]}], ")"}]}]],
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "2"}], "}"}], "\[Rule]", 
+              SqrtBox[
+               RowBox[{
+                 InterpretationBox[
+                  StyleBox[
+                  "r", AutoSpacing -> False, ShowAutoStyles -> False], 
+                  $CellContext`rs[], Editable -> False], " ", 
+                 RowBox[{"(", 
+                   RowBox[{
+                    RowBox[{
+                    RowBox[{"-", "2"}], " ", 
+                    InterpretationBox[
+                    StyleBox[
+                    RowBox[{"M"}], AutoSpacing -> False, ShowAutoStyles -> 
+                    False], $CellContext`mass, Editable -> False]}], "+", 
+                    InterpretationBox[
+                    StyleBox[
+                    "r", AutoSpacing -> False, ShowAutoStyles -> False], 
+                    $CellContext`rs[], Editable -> False]}], ")"}]}]]}]],
+           
+           Annotation[#, {2, 
+             2} -> ($CellContext`rs[] ((-2) $CellContext`mass + \
+$CellContext`rs[]))^Rational[1, 2], "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "3"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {2, 3} -> 0, "Tooltip"]& ]},
+         {
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "1"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {3, 1} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "2"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {3, 2} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox[
+            RowBox[{
+             SqrtBox[
+              RowBox[{
+               InterpretationBox[
+                StyleBox["r",
+                 ShowAutoStyles->False,
+                 AutoSpacing->False],
+                $CellContext`rs[],
+                Editable->False], " ", 
+               RowBox[{"(", 
+                RowBox[{
+                 RowBox[{
+                  RowBox[{"-", "2"}], " ", 
+                  InterpretationBox[
+                   StyleBox["M",
+                    ShowAutoStyles->False,
+                    AutoSpacing->False],
+                   $CellContext`mass,
+                   Editable->False]}], "+", 
+                 InterpretationBox[
+                  StyleBox["r",
+                   ShowAutoStyles->False,
+                   AutoSpacing->False],
+                  $CellContext`rs[],
+                  Editable->False]}], ")"}]}]], " ", 
+             SuperscriptBox[
+              RowBox[{
+               InterpretationBox[
+                StyleBox["Sin",
+                 ShowAutoStyles->False,
+                 AutoSpacing->False],
+                Sin,
+                Editable->False], "[", 
+               InterpretationBox[
+                StyleBox["\[Theta]",
+                 ShowAutoStyles->False,
+                 AutoSpacing->False],
+                $CellContext`\[Theta]s[],
+                Editable->False], "]"}], "2"]}],
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "3"}], "}"}], "\[Rule]", 
+              RowBox[{
+                SqrtBox[
+                 RowBox[{
+                   InterpretationBox[
+                    StyleBox[
+                    "r", AutoSpacing -> False, ShowAutoStyles -> False], 
+                    $CellContext`rs[], Editable -> False], " ", 
+                   RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"-", "2"}], " ", 
+                    InterpretationBox[
+                    StyleBox[
+                    RowBox[{"M"}], AutoSpacing -> False, ShowAutoStyles -> 
+                    False], $CellContext`mass, Editable -> False]}], "+", 
+                    InterpretationBox[
+                    StyleBox[
+                    "r", AutoSpacing -> False, ShowAutoStyles -> False], 
+                    $CellContext`rs[], Editable -> False]}], ")"}]}]], " ", 
+                SuperscriptBox[
+                 RowBox[{
+                   InterpretationBox[
+                    StyleBox[
+                    RowBox[{"Sin"}], AutoSpacing -> False, ShowAutoStyles -> 
+                    False], Sin, Editable -> False], "[", 
+                   InterpretationBox[
+                    StyleBox[
+                    "\[Theta]", AutoSpacing -> False, ShowAutoStyles -> 
+                    False], 
+                    $CellContext`\[Theta]s[], Editable -> False], "]"}], 
+                 "2"]}]}]],
+           
+           Annotation[#, {3, 
+             3} -> ($CellContext`rs[] ((-2) $CellContext`mass + \
+$CellContext`rs[]))^Rational[1, 2] Sin[
+                $CellContext`\[Theta]s[]]^2, "Tooltip"]& ]}
+        },
+        AutoDelete->False,
+        GridBoxDividers->{
+         "ColumnsIndexed" -> {1 -> RGBColor[0, 0, 1], 4 -> RGBColor[0, 0, 1]},
+           "RowsIndexed" -> {1 -> RGBColor[0, 0, 1], 4 -> RGBColor[0, 0, 1]}}],
+       FontSize->Small], 
+      StyleBox[GridBox[{
+         {" ", " "},
+         {"i", "j"}
+        },
+        GridBoxSpacings->{"Columns" -> {
+            Offset[0.], {
+             Offset[0.034999999999999996`]}, 
+            Offset[0.]}, "Rows" -> {{
+             Offset[0.]}}}],
+       FontSize->Rational[39, 4]]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.034999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   ShowAutoStyles->False,
+   AutoSpacing->False],
+  xAct`xCoba`CTensor[{{0, 0, 0}, {
+    0, ($CellContext`rs[] ((-2) $CellContext`mass + $CellContext`rs[]))^
+     Rational[1, 2], 0}, {
+    0, 0, ($CellContext`rs[] ((-2) $CellContext`mass + $CellContext`rs[]))^
+      Rational[1, 2] Sin[
+        $CellContext`\[Theta]s[]]^2}}, {-$CellContext`sphSig, \
+-$CellContext`sphSig}, 0][-$CellContext`i, -$CellContext`j],
+  Editable->False]], "Output",
+ CellChangeTimes->{3.995584683857439*^9, 3.995586571791647*^9, 
+  3.995586659077447*^9, 3.9957705301629543`*^9},
+ CellLabel->"Out[27]=",ExpressionUUID->"754425b2-4143-4f60-b58f-74fe61856b88"]
+}, Open  ]],
+
+Cell["\<\
+I still don\[CloseCurlyQuote]t know the codes to extract the matrix \
+components from such computations. Let\[CloseCurlyQuote]s do it manually.\
+\>", "Text",
+ CellChangeTimes->{{3.995584715998941*^9, 
+  3.9955847435698643`*^9}},ExpressionUUID->"d8a94e22-935f-4534-9fbf-\
+8cac011938b8"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"rAB", "=", 
+   RowBox[{
+    RowBox[{"(", GridBox[{
+       {
+        RowBox[{"Sqrt", "[", 
+         RowBox[{
+          RowBox[{"rs", "[", "]"}], 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"rs", "[", "]"}], "-", 
+            RowBox[{"2", "mass"}]}], ")"}]}], "]"}], "0"},
+       {"0", 
+        RowBox[{
+         RowBox[{"Sqrt", "[", 
+          RowBox[{
+           RowBox[{"rs", "[", "]"}], 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"rs", "[", "]"}], "-", 
+             RowBox[{"2", "mass"}]}], ")"}]}], "]"}], 
+         SuperscriptBox[
+          RowBox[{"Sin", "[", 
+           RowBox[{"\[Theta]s", "[", "]"}], "]"}], "2"]}]}
+      }], ")"}], "/.", 
+    RowBox[{
+     RowBox[{"rs", "[", "]"}], "->", "Rinf"}]}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"\[Sigma]AB", "=", 
+   RowBox[{"(", GridBox[{
+      {
+       SuperscriptBox["Rinf", 
+        RowBox[{"-", "2"}]], "0"},
+      {"0", 
+       RowBox[{
+        SuperscriptBox["Rinf", 
+         RowBox[{"-", "2"}]], 
+        SuperscriptBox[
+         RowBox[{"Sin", "[", 
+          RowBox[{"\[Theta]s", "[", "]"}], "]"}], 
+         RowBox[{"-", "2"}]]}]}
+     }], ")"}]}], ";"}]}], "Input",
+ CellChangeTimes->{{3.9955847574474497`*^9, 3.995584872832405*^9}, {
+   3.9955849607338953`*^9, 3.995584968170018*^9}, 3.995586419485838*^9, {
+   3.995586491275017*^9, 3.995586498830942*^9}, 3.995586595645142*^9},
+ CellLabel->"In[28]:=",ExpressionUUID->"45baff91-85b9-42ed-8383-67dcd7d5b143"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{"rAB", "//", "MatrixForm"}], "\[IndentingNewLine]", 
+ RowBox[{"\[Sigma]AB", "//", "MatrixForm"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Tr", "[", 
+   RowBox[{"\[Sigma]AB", ".", "rAB"}], "]"}], "//", 
+  "Simplify"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"%", "-", 
+   RowBox[{"(", 
+    RowBox[{"k", "/.", 
+     RowBox[{
+      RowBox[{"rs", "[", "]"}], "->", "Rinf"}]}], ")"}]}], "//", 
+  "FullSimplify"}]}], "Input",
+ CellChangeTimes->{{3.995584876043698*^9, 3.995584911370479*^9}, {
+   3.995585015900805*^9, 3.9955850408736067`*^9}, 3.995586423594277*^9},
+ CellLabel->"In[30]:=",ExpressionUUID->"03bc5b04-fef7-4cbc-8814-ada3a17291e5"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {
+      SqrtBox[
+       RowBox[{
+        InterpretationBox[
+         StyleBox["R",
+          ShowAutoStyles->False,
+          AutoSpacing->False],
+         $CellContext`Rinf,
+         Editable->False], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"-", "2"}], " ", 
+           InterpretationBox[
+            StyleBox["M",
+             ShowAutoStyles->False,
+             AutoSpacing->False],
+            $CellContext`mass,
+            Editable->False]}], "+", 
+          InterpretationBox[
+           StyleBox["R",
+            ShowAutoStyles->False,
+            AutoSpacing->False],
+           $CellContext`Rinf,
+           Editable->False]}], ")"}]}]], "0"},
+     {"0", 
+      RowBox[{
+       SqrtBox[
+        RowBox[{
+         InterpretationBox[
+          StyleBox["R",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`Rinf,
+          Editable->False], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"-", "2"}], " ", 
+            InterpretationBox[
+             StyleBox["M",
+              ShowAutoStyles->False,
+              AutoSpacing->False],
+             $CellContext`mass,
+             Editable->False]}], "+", 
+           InterpretationBox[
+            StyleBox["R",
+             ShowAutoStyles->False,
+             AutoSpacing->False],
+            $CellContext`Rinf,
+            Editable->False]}], ")"}]}]], " ", 
+       SuperscriptBox[
+        RowBox[{
+         InterpretationBox[
+          StyleBox["Sin",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          Sin,
+          Editable->False], "[", 
+         InterpretationBox[
+          StyleBox["\[Theta]",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`\[Theta]s[],
+          Editable->False], "]"}], "2"]}]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{
+  3.9955849119949207`*^9, 3.995584978439192*^9, {3.9955850199893007`*^9, 
+   3.995585041183104*^9}, 3.995586571805942*^9, 3.995586659093341*^9, 
+   3.9957705301776857`*^9},
+ CellLabel->
+  "Out[30]//MatrixForm=",ExpressionUUID->"42c8440f-63d9-4d09-a45f-\
+7e22e0d0280e"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {
+      FractionBox["1", 
+       SuperscriptBox[
+        InterpretationBox[
+         StyleBox["R",
+          ShowAutoStyles->False,
+          AutoSpacing->False],
+         $CellContext`Rinf,
+         Editable->False], "2"]], "0"},
+     {"0", 
+      FractionBox[
+       SuperscriptBox[
+        RowBox[{
+         InterpretationBox[
+          StyleBox["Csc",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          Csc,
+          Editable->False], "[", 
+         InterpretationBox[
+          StyleBox["\[Theta]",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`\[Theta]s[],
+          Editable->False], "]"}], "2"], 
+       SuperscriptBox[
+        InterpretationBox[
+         StyleBox["R",
+          ShowAutoStyles->False,
+          AutoSpacing->False],
+         $CellContext`Rinf,
+         Editable->False], "2"]]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{
+  3.9955849119949207`*^9, 3.995584978439192*^9, {3.9955850199893007`*^9, 
+   3.995585041183104*^9}, 3.995586571805942*^9, 3.995586659093341*^9, 
+   3.995770530178615*^9},
+ CellLabel->
+  "Out[31]//MatrixForm=",ExpressionUUID->"223a42fc-31d4-4c86-902b-\
+09eda32232b9"],
+
+Cell[BoxData[
+ FractionBox[
+  RowBox[{"2", " ", 
+   SqrtBox[
+    RowBox[{
+     InterpretationBox[
+      StyleBox["R",
+       ShowAutoStyles->False,
+       AutoSpacing->False],
+      $CellContext`Rinf,
+      Editable->False], " ", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"-", "2"}], " ", 
+        InterpretationBox[
+         StyleBox["M",
+          ShowAutoStyles->False,
+          AutoSpacing->False],
+         $CellContext`mass,
+         Editable->False]}], "+", 
+       InterpretationBox[
+        StyleBox["R",
+         ShowAutoStyles->False,
+         AutoSpacing->False],
+        $CellContext`Rinf,
+        Editable->False]}], ")"}]}]]}], 
+  SuperscriptBox[
+   InterpretationBox[
+    StyleBox["R",
+     ShowAutoStyles->False,
+     AutoSpacing->False],
+    $CellContext`Rinf,
+    Editable->False], "2"]]], "Output",
+ CellChangeTimes->{
+  3.9955849119949207`*^9, 3.995584978439192*^9, {3.9955850199893007`*^9, 
+   3.995585041183104*^9}, 3.995586571805942*^9, 3.995586659093341*^9, 
+   3.995770530179407*^9},
+ CellLabel->"Out[32]=",ExpressionUUID->"46d97fcf-fa43-4eb9-b573-73210a31a312"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"-", "2"}], " ", 
+   SqrtBox[
+    FractionBox[
+     RowBox[{
+      RowBox[{
+       RowBox[{"-", "2"}], " ", 
+       InterpretationBox[
+        StyleBox["M",
+         ShowAutoStyles->False,
+         AutoSpacing->False],
+        $CellContext`mass,
+        Editable->False]}], "+", 
+      InterpretationBox[
+       StyleBox["R",
+        ShowAutoStyles->False,
+        AutoSpacing->False],
+       $CellContext`Rinf,
+       Editable->False]}], 
+     SuperscriptBox[
+      InterpretationBox[
+       StyleBox["R",
+        ShowAutoStyles->False,
+        AutoSpacing->False],
+       $CellContext`Rinf,
+       Editable->False], "3"]]]}], "+", 
+  FractionBox[
+   RowBox[{"2", " ", 
+    SqrtBox[
+     RowBox[{
+      InterpretationBox[
+       StyleBox["R",
+        ShowAutoStyles->False,
+        AutoSpacing->False],
+       $CellContext`Rinf,
+       Editable->False], " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"-", "2"}], " ", 
+         InterpretationBox[
+          StyleBox["M",
+           ShowAutoStyles->False,
+           AutoSpacing->False],
+          $CellContext`mass,
+          Editable->False]}], "+", 
+        InterpretationBox[
+         StyleBox["R",
+          ShowAutoStyles->False,
+          AutoSpacing->False],
+         $CellContext`Rinf,
+         Editable->False]}], ")"}]}]]}], 
+   SuperscriptBox[
+    InterpretationBox[
+     StyleBox["R",
+      ShowAutoStyles->False,
+      AutoSpacing->False],
+     $CellContext`Rinf,
+     Editable->False], "2"]]}]], "Output",
+ CellChangeTimes->{
+  3.9955849119949207`*^9, 3.995584978439192*^9, {3.9955850199893007`*^9, 
+   3.995585041183104*^9}, 3.995586571805942*^9, 3.995586659093341*^9, 
+   3.9957705302632217`*^9},
+ CellLabel->"Out[33]=",ExpressionUUID->"38d435e6-25bf-4d41-bff2-93babd8dd417"]
+}, Open  ]],
+
+Cell[TextData[{
+ "In fact, the two results for ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       StyleBox["k", "TI"], TraditionalForm], "errors" -> {}, "input" -> "k", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "c14fa8f1-28af-4763-82d6-d3f117e6b616"],
+ " coincide. The final output should be 0, but the software is not smart \
+enough to recognize that."
+}], "Text",
+ CellChangeTimes->{{3.9955850666957283`*^9, 
+  3.995585105883597*^9}},ExpressionUUID->"be617800-dd18-4bc6-aaac-\
+7aecb5d80118"],
+
+Cell[TextData[{
+ "Upshot: this subsection verifies that for Schwarzschild (exterior), the \
+on-shell value of the Hamiltonian for zero shift and unit lapse is\n(5)    ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["H", "TI"], 
+          StyleBox["G", "TI"]], 
+         RowBox[{"[", 
+           SubscriptBox["\[PartialD]", 
+            StyleBox["t", "TI"]], "]"}], "\[LongEqual]", 
+         StyleBox["M", "TI"]}], TraditionalForm], "errors" -> {}, "input" -> 
+     "H_{G}[\\partial_t] = M", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "9295a3df-f1c7-43b7-9904-cfdbe42f4648"],
+ "\nwhere ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       StyleBox["M", "TI"], TraditionalForm], "errors" -> {}, "input" -> "M", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "630426e6-3e23-48b6-afdc-f09b5a2431c2"],
+ " is the mass parameter of the Schwarzschild metric."
+}], "Text",
+ CellChangeTimes->{{3.99558513621334*^9, 
+  3.995585216265564*^9}},ExpressionUUID->"707d2090-b041-4f97-8a28-\
+9bd7ca926571"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2.2. ADM angular momentum", "Subsection",
+ CellChangeTimes->{{3.995585593595469*^9, 
+  3.995585603452158*^9}},ExpressionUUID->"a6011b13-917c-4790-80d6-\
+ccbe1304fa48"],
+
+Cell[TextData[{
+ "Now let\[CloseCurlyQuote]s choose ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SuperscriptBox[
+          StyleBox["N", "TI"], 
+          StyleBox["i", "TI"]], "\[LongEqual]", 
+         SuperscriptBox[
+          RowBox[{"(", 
+            SubscriptBox["\[PartialD]", "\[CurlyPhi]"], ")"}], 
+          StyleBox["i", "TI"]], "\[LongEqual]", 
+         SubsuperscriptBox["\[Delta]", "3", 
+          StyleBox["i", "TI"]], ", ", 
+         StyleBox["N", "TI"], "\[LongEqual]", "0"}], TraditionalForm], 
+     "errors" -> {}, "input" -> 
+     "N^i = (\\partial_\\varphi)^i = \\delta^i_3,\\, N=0", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "1d260233-1ecb-47a7-8f94-d60ad4dddfab"],
+ " to substitute in Eq.(1). For that, we\[CloseCurlyQuote]ll need to compute \
+the extrinsic curvature ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SubscriptBox[
+        StyleBox["K", "TI"], 
+        RowBox[{
+          StyleBox["i", "TI"], 
+          StyleBox["j", "TI"]}]], TraditionalForm], "errors" -> {}, "input" -> 
+     "K_{ij}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "a1e2bff9-80ca-4123-a800-bd405e246c1b"],
+ " of ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SubscriptBox["\[CapitalSigma]", 
+        StyleBox["t", "TI"]], TraditionalForm], "errors" -> {}, "input" -> 
+     "\\Sigma_t", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "9b463eda-f994-4c53-8c02-8d13ff7ce9e4"],
+ " embedded in the 4-manifold."
+}], "Text",
+ CellChangeTimes->{{3.9955856124639893`*^9, 3.99558561599778*^9}, {
+  3.99558566756604*^9, 3.995585686916789*^9}, {3.995585758960674*^9, 
+  3.995585775762102*^9}},ExpressionUUID->"95d0820e-88b9-4929-ab4e-\
+301eccb55685"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Future", "-", 
+    RowBox[{"directed", " ", "unit", " ", "normal", " ", "of", " ", 
+     SubscriptBox["\[CapitalSigma]", "t"], " ", "in", " ", "Sch"}]}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"n", "=", 
+     RowBox[{"CTensor", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"1", "-", 
+            FractionBox[
+             RowBox[{"2", "mass"}], 
+             RowBox[{"r", "[", "]"}]]}], ")"}], 
+          RowBox[{
+           RowBox[{"-", "1"}], "/", "2"}]], ",", "0", ",", "0", ",", "0"}], 
+        "}"}], ",", 
+       RowBox[{"{", "sphSch", "}"}], ",", "0"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Verification", " ", "that", " ", 
+     RowBox[{"it", "'"}], "s", " ", "normalized"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"gSch", "[", 
+      RowBox[{
+       RowBox[{"-", "\[Mu]"}], ",", 
+       RowBox[{"-", "\[Nu]"}]}], "]"}], 
+     RowBox[{"n", "[", "\[Mu]", "]"}], 
+     RowBox[{"n", "[", "\[Nu]", "]"}]}], "//", "Simplify"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"gSch", "[", 
+      RowBox[{"\[Mu]", ",", "\[Nu]"}], "]"}], 
+     RowBox[{"n", "[", 
+      RowBox[{"-", "\[Mu]"}], "]"}], 
+     RowBox[{"n", "[", 
+      RowBox[{"-", "\[Nu]"}], "]"}]}], "//", "Simplify"}]}]}]], "Input",
+ CellChangeTimes->{{3.995585793426481*^9, 3.9955859153616323`*^9}},
+ CellLabel->"In[34]:=",ExpressionUUID->"33e25077-08c7-4898-a158-706d44d158bd"],
+
+Cell[BoxData[
+ RowBox[{"-", "1"}]], "Output",
+ CellChangeTimes->{3.9955858198260508`*^9, 3.995585917219041*^9, 
+  3.99558657241467*^9, 3.995586659190908*^9, 3.995770530269042*^9},
+ CellLabel->"Out[35]=",ExpressionUUID->"c20f2870-061b-4003-bdec-7c47c29e9469"],
+
+Cell[BoxData[
+ RowBox[{"-", "1"}]], "Output",
+ CellChangeTimes->{3.9955858198260508`*^9, 3.995585917219041*^9, 
+  3.99558657241467*^9, 3.995586659190908*^9, 3.995770530281898*^9},
+ CellLabel->"Out[36]=",ExpressionUUID->"522e7089-a5b6-47f7-97f3-21245cc80ea6"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"CDsch", "[", 
+    RowBox[{"-", "\[Nu]"}], "]"}], "@", 
+   RowBox[{"n", "[", 
+    RowBox[{"-", "\[Mu]"}], "]"}]}], "//", "Simplify"}]], "Input",
+ CellChangeTimes->{{3.995585932934073*^9, 3.995585946961125*^9}},
+ CellLabel->"In[37]:=",ExpressionUUID->"547dd5bc-040e-4ce1-bfaf-39b43188d43d"],
+
+Cell[BoxData[
+ InterpretationBox[
+  StyleBox[GridBox[{
+     {
+      StyleBox[GridBox[{
+         {
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "1"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 1} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "2"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 2} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "3"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 3} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "4"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 4} -> 0, "Tooltip"]& ]},
+         {
+          TagBox[
+           TooltipBox[
+            FractionBox[
+             InterpretationBox[
+              StyleBox["M",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`mass,
+              Editable->False], 
+             SqrtBox[
+              RowBox[{
+               SuperscriptBox[
+                InterpretationBox[
+                 StyleBox["r",
+                  ShowAutoStyles->False,
+                  AutoSpacing->False],
+                 $CellContext`r[],
+                 Editable->False], "3"], " ", 
+               RowBox[{"(", 
+                RowBox[{
+                 RowBox[{
+                  RowBox[{"-", "2"}], " ", 
+                  InterpretationBox[
+                   StyleBox["M",
+                    ShowAutoStyles->False,
+                    AutoSpacing->False],
+                   $CellContext`mass,
+                   Editable->False]}], "+", 
+                 InterpretationBox[
+                  StyleBox["r",
+                   ShowAutoStyles->False,
+                   AutoSpacing->False],
+                  $CellContext`r[],
+                  Editable->False]}], ")"}]}]]],
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "1"}], "}"}], "\[Rule]", 
+              FractionBox[
+               InterpretationBox[
+                StyleBox[
+                 RowBox[{"M"}], AutoSpacing -> False, ShowAutoStyles -> 
+                 False], $CellContext`mass, Editable -> False], 
+               SqrtBox[
+                RowBox[{
+                  SuperscriptBox[
+                   InterpretationBox[
+                    StyleBox[
+                    "r", AutoSpacing -> False, ShowAutoStyles -> False], 
+                    $CellContext`r[], Editable -> False], "3"], " ", 
+                  RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"-", "2"}], " ", 
+                    InterpretationBox[
+                    StyleBox[
+                    RowBox[{"M"}], AutoSpacing -> False, ShowAutoStyles -> 
+                    False], $CellContext`mass, Editable -> False]}], "+", 
+                    InterpretationBox[
+                    StyleBox[
+                    "r", AutoSpacing -> False, ShowAutoStyles -> False], 
+                    $CellContext`r[], Editable -> False]}], ")"}]}]]]}]],
+           
+           Annotation[#, {2, 
+             1} -> $CellContext`mass ($CellContext`r[]^3 ((-2) \
+$CellContext`mass + $CellContext`r[]))^Rational[-1, 2], "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "2"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {2, 2} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "3"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {2, 3} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "4"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {2, 4} -> 0, "Tooltip"]& ]},
+         {
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "1"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {3, 1} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "2"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {3, 2} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "3"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {3, 3} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "4"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {3, 4} -> 0, "Tooltip"]& ]},
+         {
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"4", ",", "1"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {4, 1} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"4", ",", "2"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {4, 2} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"4", ",", "3"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {4, 3} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"4", ",", "4"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {4, 4} -> 0, "Tooltip"]& ]}
+        },
+        AutoDelete->False,
+        GridBoxDividers->{
+         "ColumnsIndexed" -> {1 -> RGBColor[1, 0, 0], 5 -> RGBColor[1, 0, 0]},
+           "RowsIndexed" -> {1 -> RGBColor[1, 0, 0], 5 -> RGBColor[1, 0, 0]}}],
+       FontSize->Small], 
+      StyleBox[GridBox[{
+         {" ", " "},
+         {"\[Mu]", "\[Nu]"}
+        },
+        GridBoxSpacings->{"Columns" -> {
+            Offset[0.], {
+             Offset[0.034999999999999996`]}, 
+            Offset[0.]}, "Rows" -> {{
+             Offset[0.]}}}],
+       FontSize->Rational[39, 4]]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.034999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   ShowAutoStyles->False,
+   AutoSpacing->False],
+  xAct`xCoba`CTensor[{{0, 0, 0, 
+    0}, {$CellContext`mass ($CellContext`r[]^3 ((-2) $CellContext`mass + \
+$CellContext`r[]))^Rational[-1, 2], 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 
+    0}}, {-$CellContext`sphSch, -$CellContext`sphSch}, 
+   0][-$CellContext`\[Mu], -$CellContext`\[Nu]],
+  Editable->False]], "Output",
+ CellChangeTimes->{3.995585948232392*^9, 3.995586572448786*^9, 
+  3.9955866592234983`*^9, 3.995770530299349*^9},
+ CellLabel->"Out[37]=",ExpressionUUID->"6df6770c-e243-4b09-83cc-a5a7af3185d8"]
+}, Open  ]],
+
+Cell[TextData[{
+ "We can also compute it using\n",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["n", "TI"], 
+          RowBox[{"\[Mu]", ";", "\[Nu]"}]], "\[LongEqual]", 
+         SubscriptBox["\[PartialD]", "\[Nu]"], 
+         SubscriptBox[
+          StyleBox["n", "TI"], "\[Mu]"], "-", 
+         SubsuperscriptBox["\[CapitalGamma]", "\[Mu]\[Nu]", "\[Rho]"], 
+         SubscriptBox[
+          StyleBox["n", "TI"], "\[Rho]"]}], TraditionalForm], "errors" -> {}, 
+     "input" -> 
+     "n_{\\mu; \\nu} = \\partial_{\\nu} n_{\\mu} - \\Gamma^{\\rho}_{\\mu \
+\\nu} n_{\\rho}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "0839af21-cbd6-46b6-aa8c-39345e26c724"]
+}], "Text",
+ CellChangeTimes->{{3.995586064700831*^9, 3.995586130323786*^9}, {
+  4.0049957241532383`*^9, 
+  4.004995731109179*^9}},ExpressionUUID->"e89a2117-0cf5-4bca-94d8-\
+83e017503803"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"PDsphSch", "[", 
+     RowBox[{"-", "\[Nu]"}], "]"}], "@", 
+    RowBox[{"n", "[", 
+     RowBox[{"-", "\[Mu]"}], "]"}]}], "-", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Christoffel", "[", 
+      RowBox[{"CDsch", ",", "PDsphSch"}], "]"}], "[", 
+     RowBox[{"\[Rho]", ",", 
+      RowBox[{"-", "\[Mu]"}], ",", 
+      RowBox[{"-", "\[Nu]"}]}], "]"}], 
+    RowBox[{"n", "[", 
+     RowBox[{"-", "\[Rho]"}], "]"}]}]}], "//", "Simplify"}]], "Input",
+ CellChangeTimes->{{3.9955861718390503`*^9, 3.995586267266637*^9}},
+ CellLabel->"In[38]:=",ExpressionUUID->"493cad46-bb2c-4378-b81a-e0a3463eb02b"],
+
+Cell[BoxData[
+ InterpretationBox[
+  StyleBox[GridBox[{
+     {
+      StyleBox[GridBox[{
+         {
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "1"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 1} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "2"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 2} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "3"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 3} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "4"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 4} -> 0, "Tooltip"]& ]},
+         {
+          TagBox[
+           TooltipBox[
+            FractionBox[
+             InterpretationBox[
+              StyleBox["M",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`mass,
+              Editable->False], 
+             SqrtBox[
+              RowBox[{
+               SuperscriptBox[
+                InterpretationBox[
+                 StyleBox["r",
+                  ShowAutoStyles->False,
+                  AutoSpacing->False],
+                 $CellContext`r[],
+                 Editable->False], "3"], " ", 
+               RowBox[{"(", 
+                RowBox[{
+                 RowBox[{
+                  RowBox[{"-", "2"}], " ", 
+                  InterpretationBox[
+                   StyleBox["M",
+                    ShowAutoStyles->False,
+                    AutoSpacing->False],
+                   $CellContext`mass,
+                   Editable->False]}], "+", 
+                 InterpretationBox[
+                  StyleBox["r",
+                   ShowAutoStyles->False,
+                   AutoSpacing->False],
+                  $CellContext`r[],
+                  Editable->False]}], ")"}]}]]],
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "1"}], "}"}], "\[Rule]", 
+              FractionBox[
+               InterpretationBox[
+                StyleBox[
+                 RowBox[{"M"}], AutoSpacing -> False, ShowAutoStyles -> 
+                 False], $CellContext`mass, Editable -> False], 
+               SqrtBox[
+                RowBox[{
+                  SuperscriptBox[
+                   InterpretationBox[
+                    StyleBox[
+                    "r", AutoSpacing -> False, ShowAutoStyles -> False], 
+                    $CellContext`r[], Editable -> False], "3"], " ", 
+                  RowBox[{"(", 
+                    RowBox[{
+                    RowBox[{
+                    RowBox[{"-", "2"}], " ", 
+                    InterpretationBox[
+                    StyleBox[
+                    RowBox[{"M"}], AutoSpacing -> False, ShowAutoStyles -> 
+                    False], $CellContext`mass, Editable -> False]}], "+", 
+                    InterpretationBox[
+                    StyleBox[
+                    "r", AutoSpacing -> False, ShowAutoStyles -> False], 
+                    $CellContext`r[], Editable -> False]}], ")"}]}]]]}]],
+           
+           Annotation[#, {2, 
+             1} -> $CellContext`mass ($CellContext`r[]^3 ((-2) \
+$CellContext`mass + $CellContext`r[]))^Rational[-1, 2], "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "2"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {2, 2} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "3"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {2, 3} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "4"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {2, 4} -> 0, "Tooltip"]& ]},
+         {
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "1"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {3, 1} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "2"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {3, 2} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "3"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {3, 3} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "4"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {3, 4} -> 0, "Tooltip"]& ]},
+         {
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"4", ",", "1"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {4, 1} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"4", ",", "2"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {4, 2} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"4", ",", "3"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {4, 3} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"4", ",", "4"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {4, 4} -> 0, "Tooltip"]& ]}
+        },
+        AutoDelete->False,
+        GridBoxDividers->{
+         "ColumnsIndexed" -> {1 -> RGBColor[1, 0, 0], 5 -> RGBColor[1, 0, 0]},
+           "RowsIndexed" -> {1 -> RGBColor[1, 0, 0], 5 -> RGBColor[1, 0, 0]}}],
+       FontSize->Small], 
+      StyleBox[GridBox[{
+         {" ", " "},
+         {"\[Mu]", "\[Nu]"}
+        },
+        GridBoxSpacings->{"Columns" -> {
+            Offset[0.], {
+             Offset[0.034999999999999996`]}, 
+            Offset[0.]}, "Rows" -> {{
+             Offset[0.]}}}],
+       FontSize->Rational[39, 4]]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.034999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   ShowAutoStyles->False,
+   AutoSpacing->False],
+  xAct`xCoba`CTensor[{{0, 0, 0, 
+    0}, {$CellContext`mass ($CellContext`r[]^3 ((-2) $CellContext`mass + \
+$CellContext`r[]))^Rational[-1, 2], 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 
+    0}}, {-$CellContext`sphSch, -$CellContext`sphSch}, 
+   0][-$CellContext`\[Mu], -$CellContext`\[Nu]],
+  Editable->False]], "Output",
+ CellChangeTimes->{3.995586267605421*^9, 3.995586572462131*^9, 
+  3.9955866592360497`*^9, 3.995770530312364*^9},
+ CellLabel->"Out[38]=",ExpressionUUID->"ef788d38-fb5b-418f-9283-2fc81c1b9b5d"]
+}, Open  ]],
+
+Cell[TextData[{
+ "The extrinsic curvature ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       SubscriptBox[
+        StyleBox["K", "TI"], 
+        RowBox[{
+          StyleBox["i", "TI"], 
+          StyleBox["j", "TI"]}]], TraditionalForm], "errors" -> {}, "input" -> 
+     "K_{ij}", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "7d1c53bd-e3c8-48d7-b89b-628f0828528b"],
+ " is identically zero since the CTensor computed above shows ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["n", "TI"], 
+          RowBox[{"\[Mu]", ";", "\[Nu]"}]], 
+         SubsuperscriptBox["\[Delta]", 
+          StyleBox["i", "TI"], "\[Mu]"], 
+         SubsuperscriptBox["\[Delta]", 
+          StyleBox["j", "TI"], "\[Nu]"], "\[LongEqual]", "0"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "n_{\\mu; \\nu} \\delta^{\\mu}_{i} \\delta^{\\nu}_j = 0", "state" -> 
+     "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "c0813085-7e30-4125-8018-85eaa3b7f6bc"],
+ ", as it should be for static spacetime.... We see that\n(6)    ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["H", "TI"], 
+          StyleBox["G", "TI"]], 
+         RowBox[{"[", 
+           RowBox[{"tangent vectors to ", 
+             SubscriptBox["\[CapitalSigma]", 
+              StyleBox["t", "TI"]], ", including ", 
+             SubscriptBox["\[PartialD]", "\[CurlyPhi]"]}], "]"}], 
+         "\[LongEqual]", "0"}], TraditionalForm], "errors" -> {}, "input" -> 
+     "H_{G}[\\text{tangent vectors to }\\Sigma_t\\text{, including \
+}\\partial_\\varphi] = 0", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "d4454d29-0cce-415c-b970-a06014cb9381"],
+ ".\nThe interpretation of (6) is that, the Schwarzschild spacetime has no \
+spatial-translational nor angular momentum, as it should be as a static \
+spacetime. "
+}], "Text",
+ CellChangeTimes->{{3.995586714587352*^9, 3.9955867791458673`*^9}, 
+   3.995586815096668*^9, {3.995586953100477*^9, 3.995587030186233*^9}, {
+   4.0049957351611233`*^9, 4.004995749773364*^9}, {4.004995785107131*^9, 
+   4.0049958166867723`*^9}},ExpressionUUID->"16a2bc13-c8a1-40a7-80fb-\
+00bea0e12c7f"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["2.3. Explicit verification of constraint equations", "Subsection",
+ CellChangeTimes->{{3.9955857125211906`*^9, 
+  3.9955857483626823`*^9}},ExpressionUUID->"74b3f7a2-1159-4a00-8b84-\
+d7ba4b5e3061"],
+
+Cell[TextData[{
+ "Looking at the equations\n(7a)    ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         StyleBox["C", "TI"], "\[LongEqual]", 
+         SqrtBox["\[Gamma]"], 
+         RowBox[{"(", 
+           RowBox[{
+             SuperscriptBox["\[Null]", "3"], 
+             StyleBox["R", "TI"], "+", 
+             SuperscriptBox[
+              StyleBox["K", "TI"], 
+              RowBox[{
+                StyleBox["i", "TI"], 
+                StyleBox["j", "TI"]}]], 
+             SubscriptBox[
+              StyleBox["K", "TI"], 
+              RowBox[{
+                StyleBox["i", "TI"], 
+                StyleBox["j", "TI"]}]], "-", 
+             SuperscriptBox[
+              StyleBox["K", "TI"], "2"]}], ")"}], "\[LongEqual]", "0"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "C = \\sqrt{\\gamma} (^3R + K^{ij}K_{ij} - K^2) = 0", "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "efe37619-5302-4506-ae99-236869a0e9c9"],
+ ",\n(7b)    ",
+ Cell[BoxData[
+  FormBox[
+   TemplateBox[<|"boxes" -> FormBox[
+       RowBox[{
+         SubscriptBox[
+          StyleBox["C", "TI"], 
+          StyleBox["i", "TI"]], "\[LongEqual]", "2", 
+         SubscriptBox["\[Gamma]", 
+          RowBox[{
+            StyleBox["i", "TI"], 
+            StyleBox["k", "TI"]}]], 
+         RowBox[{"(", 
+           RowBox[{
+             SubscriptBox[
+              StyleBox["K", "TI"], 
+              RowBox[{",", 
+                StyleBox["j", "TI"]}]], 
+             SuperscriptBox["\[Gamma]", 
+              RowBox[{
+                StyleBox["k", "TI"], 
+                StyleBox["j", "TI"]}]], "-", 
+             SuperscriptBox[
+              StyleBox["K", "TI"], 
+              RowBox[{
+                StyleBox["k", "TI"], 
+                StyleBox["j", "TI"]}]], 
+             SubscriptBox["\[Null]", 
+              RowBox[{"|", 
+                StyleBox["j", "TI"]}]]}], ")"}], "\[LongEqual]", "0"}], 
+       TraditionalForm], "errors" -> {}, "input" -> 
+     "C_i = 2 \\gamma_{ik} (K_{,j} \\gamma^{kj} - K^{kj}{}_{|j}) = 0", 
+     "state" -> "Boxes"|>,
+    "TeXAssistantTemplate"], TraditionalForm]],ExpressionUUID->
+  "c25924f9-e8b7-4dbb-850e-daa9c1f8b691"],
+ ",\nwith the vanishing of extrinsic curvature, the only thing we need to \
+verify is the vanishing of the 3-Ricci scalar."
+}], "Text",
+ CellChangeTimes->{{3.9955873563944893`*^9, 3.99558738096278*^9}, 
+   3.995587434419142*^9, {3.9955874764461517`*^9, 
+   3.995587515961308*^9}},ExpressionUUID->"e09b2aea-38aa-44f0-9023-\
+df2d1cb6fa75"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"Ricci", "[", "CDsig", "]"}], "[", 
+  RowBox[{
+   RowBox[{"-", "i"}], ",", 
+   RowBox[{"-", "j"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.995587556652773*^9, 3.995587571912074*^9}},
+ CellLabel->"In[39]:=",ExpressionUUID->"8132a89d-8030-41ab-b64d-7ee61df84107"],
+
+Cell[BoxData[
+ InterpretationBox[
+  StyleBox[GridBox[{
+     {
+      StyleBox[GridBox[{
+         {
+          TagBox[
+           TooltipBox[
+            FractionBox[
+             RowBox[{"2", " ", 
+              InterpretationBox[
+               StyleBox["M",
+                ShowAutoStyles->False,
+                AutoSpacing->False],
+               $CellContext`mass,
+               Editable->False]}], 
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{"2", " ", 
+                 InterpretationBox[
+                  StyleBox["M",
+                   ShowAutoStyles->False,
+                   AutoSpacing->False],
+                  $CellContext`mass,
+                  Editable->False]}], "-", 
+                InterpretationBox[
+                 StyleBox["r",
+                  ShowAutoStyles->False,
+                  AutoSpacing->False],
+                 $CellContext`rs[],
+                 Editable->False]}], ")"}], " ", 
+              SuperscriptBox[
+               InterpretationBox[
+                StyleBox["r",
+                 ShowAutoStyles->False,
+                 AutoSpacing->False],
+                $CellContext`rs[],
+                Editable->False], "2"]}]],
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "1"}], "}"}], "\[Rule]", 
+              FractionBox[
+               RowBox[{"2", " ", 
+                 InterpretationBox[
+                  StyleBox[
+                   RowBox[{"M"}], AutoSpacing -> False, ShowAutoStyles -> 
+                   False], $CellContext`mass, Editable -> False]}], 
+               RowBox[{
+                 RowBox[{"(", 
+                   RowBox[{
+                    RowBox[{"2", " ", 
+                    InterpretationBox[
+                    StyleBox[
+                    RowBox[{"M"}], AutoSpacing -> False, ShowAutoStyles -> 
+                    False], $CellContext`mass, Editable -> False]}], "-", 
+                    InterpretationBox[
+                    StyleBox[
+                    "r", AutoSpacing -> False, ShowAutoStyles -> False], 
+                    $CellContext`rs[], Editable -> False]}], ")"}], " ", 
+                 SuperscriptBox[
+                  InterpretationBox[
+                   StyleBox[
+                   "r", AutoSpacing -> False, ShowAutoStyles -> False], 
+                   $CellContext`rs[], Editable -> False], "2"]}]]}]],
+           
+           Annotation[#, {1, 1} -> 
+            2 $CellContext`mass (
+               2 $CellContext`mass - $CellContext`rs[])^(-1) \
+$CellContext`rs[]^(-2), "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "2"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 2} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"1", ",", "3"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {1, 3} -> 0, "Tooltip"]& ]},
+         {
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "1"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {2, 1} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox[
+            FractionBox[
+             InterpretationBox[
+              StyleBox["M",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`mass,
+              Editable->False], 
+             InterpretationBox[
+              StyleBox["r",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`rs[],
+              Editable->False]],
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "2"}], "}"}], "\[Rule]", 
+              FractionBox[
+               InterpretationBox[
+                StyleBox[
+                 RowBox[{"M"}], AutoSpacing -> False, ShowAutoStyles -> 
+                 False], $CellContext`mass, Editable -> False], 
+               InterpretationBox[
+                StyleBox[
+                "r", AutoSpacing -> False, ShowAutoStyles -> False], 
+                $CellContext`rs[], Editable -> False]]}]],
+           
+           Annotation[#, {2, 2} -> $CellContext`mass/$CellContext`rs[], 
+            "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"2", ",", "3"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {2, 3} -> 0, "Tooltip"]& ]},
+         {
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "1"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {3, 1} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox["0",
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "2"}], "}"}], "\[Rule]", "0"}]],
+           Annotation[#, {3, 2} -> 0, "Tooltip"]& ], 
+          TagBox[
+           TooltipBox[
+            FractionBox[
+             RowBox[{
+              InterpretationBox[
+               StyleBox["M",
+                ShowAutoStyles->False,
+                AutoSpacing->False],
+               $CellContext`mass,
+               Editable->False], " ", 
+              SuperscriptBox[
+               RowBox[{
+                InterpretationBox[
+                 StyleBox["Sin",
+                  ShowAutoStyles->False,
+                  AutoSpacing->False],
+                 Sin,
+                 Editable->False], "[", 
+                InterpretationBox[
+                 StyleBox["\[Theta]",
+                  ShowAutoStyles->False,
+                  AutoSpacing->False],
+                 $CellContext`\[Theta]s[],
+                 Editable->False], "]"}], "2"]}], 
+             InterpretationBox[
+              StyleBox["r",
+               ShowAutoStyles->False,
+               AutoSpacing->False],
+              $CellContext`rs[],
+              Editable->False]],
+            RowBox[{
+              RowBox[{"{", 
+                RowBox[{"3", ",", "3"}], "}"}], "\[Rule]", 
+              FractionBox[
+               RowBox[{
+                 InterpretationBox[
+                  StyleBox[
+                   RowBox[{"M"}], AutoSpacing -> False, ShowAutoStyles -> 
+                   False], $CellContext`mass, Editable -> False], " ", 
+                 SuperscriptBox[
+                  RowBox[{
+                    InterpretationBox[
+                    StyleBox[
+                    RowBox[{"Sin"}], AutoSpacing -> False, ShowAutoStyles -> 
+                    False], Sin, Editable -> False], "[", 
+                    InterpretationBox[
+                    StyleBox[
+                    "\[Theta]", AutoSpacing -> False, ShowAutoStyles -> 
+                    False], 
+                    $CellContext`\[Theta]s[], Editable -> False], "]"}], 
+                  "2"]}], 
+               InterpretationBox[
+                StyleBox[
+                "r", AutoSpacing -> False, ShowAutoStyles -> False], 
+                $CellContext`rs[], Editable -> False]]}]],
+           
+           Annotation[#, {3, 3} -> $CellContext`mass $CellContext`rs[]^(-1) 
+             Sin[
+                $CellContext`\[Theta]s[]]^2, "Tooltip"]& ]}
+        },
+        AutoDelete->False,
+        GridBoxDividers->{
+         "ColumnsIndexed" -> {1 -> RGBColor[0, 0, 1], 4 -> RGBColor[0, 0, 1]},
+           "RowsIndexed" -> {1 -> RGBColor[0, 0, 1], 4 -> RGBColor[0, 0, 1]}}],
+       FontSize->Small], 
+      StyleBox[GridBox[{
+         {" ", " "},
+         {"i", "j"}
+        },
+        GridBoxSpacings->{"Columns" -> {
+            Offset[0.], {
+             Offset[0.034999999999999996`]}, 
+            Offset[0.]}, "Rows" -> {{
+             Offset[0.]}}}],
+       FontSize->Rational[39, 4]]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Center}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.034999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   ShowAutoStyles->False,
+   AutoSpacing->False],
+  xAct`xCoba`CTensor[{{
+    2 $CellContext`mass (
+       2 $CellContext`mass - $CellContext`rs[])^(-1) $CellContext`rs[]^(-2), 
+     0, 0}, {0, $CellContext`mass/$CellContext`rs[], 0}, {
+    0, 0, $CellContext`mass $CellContext`rs[]^(-1) Sin[
+        $CellContext`\[Theta]s[]]^2}}, {-$CellContext`sphSig, \
+-$CellContext`sphSig}, 0][-$CellContext`i, -$CellContext`j],
+  Editable->False]], "Output",
+ CellChangeTimes->{3.995587574627621*^9, 3.995770530346429*^9},
+ CellLabel->"Out[39]=",ExpressionUUID->"f3e35d13-6a2a-4244-9484-a6c420fddfe5"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"\[Gamma]Sig", "[", 
+    RowBox[{"i", ",", "j"}], "]"}], 
+   RowBox[{
+    RowBox[{"Ricci", "[", "CDsig", "]"}], "[", 
+    RowBox[{
+     RowBox[{"-", "i"}], ",", 
+     RowBox[{"-", "j"}]}], "]"}]}], "//", "Simplify"}]], "Input",
+ CellChangeTimes->{{3.995587588525737*^9, 3.995587600269367*^9}},
+ CellLabel->"In[40]:=",ExpressionUUID->"8d8d5d5a-6bdd-4f19-bc5b-bb54404be8d6"],
+
+Cell[BoxData["0"], "Output",
+ CellChangeTimes->{3.995587600544533*^9, 3.995770530351193*^9},
+ CellLabel->"Out[40]=",ExpressionUUID->"221d47f3-a48a-4cb2-adb8-cf89f86829a5"]
+}, Open  ]],
+
+Cell["\<\
+The constraint equations (7) are indeed satisfied (of course). \
+\>", "Text",
+ CellChangeTimes->{{3.995587610240024*^9, 
+  3.995587630103798*^9}},ExpressionUUID->"e4a42750-e786-4bd4-a79e-\
+c731b80f8e50"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{898, 748},
+WindowMargins->{{295, Automatic}, {Automatic, 20}},
+Magnification:>1.25 Inherited,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"c5e5e565-b8dc-4dc6-a85f-afc76716e250"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 213, 5, 272, "Title",ExpressionUUID->"f245b65b-0aa7-4978-9f93-e3db992793e5"],
+Cell[792, 29, 323, 8, 143, "Subtitle",ExpressionUUID->"f5891d80-9aa3-41c6-91d6-2de91b4868d7"],
+Cell[1118, 39, 14009, 374, 538, "Text",ExpressionUUID->"34f25d37-7349-4d54-b313-8daa101bd481"],
+Cell[CellGroupData[{
+Cell[15152, 417, 133, 2, 36, "Input",ExpressionUUID->"fd5b0356-0327-46f0-a9cc-c341735bc1cc"],
+Cell[CellGroupData[{
+Cell[15310, 423, 388, 7, 28, "Print",ExpressionUUID->"7575ecf2-fe50-4119-86c3-06ab340b4477"],
+Cell[15701, 432, 658, 15, 28, "Print",ExpressionUUID->"a1a444b9-2d48-4f82-8d25-c99dda1756d1"],
+Cell[16362, 449, 407, 7, 28, "Print",ExpressionUUID->"a5cb620f-4b9e-4e47-8a5c-39ac63befcdc"],
+Cell[16772, 458, 364, 6, 28, "Print",ExpressionUUID->"800e34b2-07c7-431d-9624-53704c8719b5"],
+Cell[17139, 466, 347, 6, 28, "Print",ExpressionUUID->"aff89236-a162-438c-a08e-5fda87fef81f"],
+Cell[17489, 474, 388, 7, 28, "Print",ExpressionUUID->"349ad286-655e-4366-882e-fda8ac64d6a3"],
+Cell[17880, 483, 666, 15, 28, "Print",ExpressionUUID->"29d16185-7a4a-4f5d-baf2-4a8681079fc9"],
+Cell[18549, 500, 407, 7, 28, "Print",ExpressionUUID->"02d5106f-f9b6-473e-9cbb-d74a28c2b00a"],
+Cell[18959, 509, 386, 7, 28, "Print",ExpressionUUID->"e74d447d-3604-45bf-aec1-1204e91dd3c4"],
+Cell[19348, 518, 658, 15, 28, "Print",ExpressionUUID->"b169e489-de4a-4983-a329-58f59283eb5e"],
+Cell[20009, 535, 425, 7, 52, "Print",ExpressionUUID->"b9484c00-0e99-46f4-90e6-9adcf2b8b6c3"],
+Cell[20437, 544, 388, 7, 28, "Print",ExpressionUUID->"6d802fde-8694-451f-a5fe-97e960679ecb"],
+Cell[20828, 553, 541, 9, 75, "Print",ExpressionUUID->"075b6f31-5061-49f9-b7be-a1d41e6dede8"],
+Cell[21372, 564, 386, 7, 28, "Print",ExpressionUUID->"2779c5d4-f7f1-44d3-9ecb-4a55ae5298b6"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[21807, 577, 161, 3, 82, "Section",ExpressionUUID->"6b21e046-60d5-44ca-b518-a4f910845ae2"],
+Cell[CellGroupData[{
+Cell[21993, 584, 673, 15, 62, "Input",ExpressionUUID->"c6dadca3-3d4c-4210-94fc-b2819471cda9"],
+Cell[CellGroupData[{
+Cell[22691, 603, 717, 15, 70, "Print",ExpressionUUID->"5f07378a-7dc0-4f01-abdb-2d342536e8ce"],
+Cell[23411, 620, 730, 15, 70, "Print",ExpressionUUID->"73e24e51-32dd-4de8-9711-2833a9444f8b"],
+Cell[24144, 637, 724, 15, 70, "Print",ExpressionUUID->"c0a0a980-85c3-4556-8d18-0c1eb1f65b49"],
+Cell[24871, 654, 736, 16, 70, "Print",ExpressionUUID->"552eedad-ad5b-4f70-a3ac-0d727c2fbd8a"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[25656, 676, 608, 14, 70, "Input",ExpressionUUID->"9516f556-e838-4bbf-90d6-4ca06a910300"],
+Cell[CellGroupData[{
+Cell[26289, 694, 613, 13, 70, "Print",ExpressionUUID->"49f76abc-d049-4f51-a4a7-9a0ee539307d"],
+Cell[26905, 709, 627, 13, 70, "Print",ExpressionUUID->"f5319b3c-4c91-45f2-9139-4a9c68a06fd6"],
+Cell[27535, 724, 633, 13, 70, "Print",ExpressionUUID->"62efbff8-ad44-4096-904f-e7f6751c1839"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[28217, 743, 1377, 32, 70, "Input",ExpressionUUID->"b4ed486b-2f57-4b9f-9bcd-fc45eb3650bf"],
+Cell[CellGroupData[{
+Cell[29619, 779, 712, 15, 70, "Print",ExpressionUUID->"0ea0ee19-1352-4ccf-8e3e-a39ba64a0d36"],
+Cell[30334, 796, 756, 16, 70, "Print",ExpressionUUID->"0b789e56-0a4d-420c-becd-e793b12e0608"],
+Cell[31093, 814, 756, 16, 70, "Print",ExpressionUUID->"dfd8041f-0ca9-494e-b622-007092d191a7"],
+Cell[31852, 832, 770, 16, 70, "Print",ExpressionUUID->"f9234b73-c7c2-4bce-8a49-595b93ba7c01"],
+Cell[32625, 850, 775, 16, 70, "Print",ExpressionUUID->"192a6ebc-f8f9-4226-bb1d-91753c040d83"],
+Cell[33403, 868, 722, 15, 70, "Print",ExpressionUUID->"f137ebbd-3020-4a7a-8c98-ba20319d3e06"],
+Cell[34128, 885, 744, 16, 70, "Print",ExpressionUUID->"71bc72b5-131d-4403-aa47-8e9db306b41a"],
+Cell[34875, 903, 913, 20, 70, "Print",ExpressionUUID->"5693b38d-d905-4167-915f-70c79fd5c3f1"],
+Cell[35791, 925, 924, 21, 70, "Print",ExpressionUUID->"2955675d-5e33-4e1c-8f43-47cc824be817"],
+Cell[36718, 948, 754, 16, 70, "Print",ExpressionUUID->"9aff3661-571f-4826-a81a-5646f20da764"],
+Cell[37475, 966, 824, 17, 70, "Print",ExpressionUUID->"b293d2f0-1b7d-4c04-947a-4d89bea07fd4"],
+Cell[38302, 985, 974, 21, 70, "Print",ExpressionUUID->"ce66021b-ad09-4c9e-baaf-024b4342cc38"],
+Cell[39279, 1008, 994, 22, 70, "Print",ExpressionUUID->"1e5b2d72-cb36-4d93-a1eb-5bd9062813c3"],
+Cell[40276, 1032, 1044, 23, 70, "Print",ExpressionUUID->"5eb5ee18-6453-4e48-ba0e-48281afcf7d8"],
+Cell[41323, 1057, 928, 21, 70, "Print",ExpressionUUID->"e1d37f6b-fa85-4a77-a1c8-6e89e4b415b6"],
+Cell[42254, 1080, 969, 20, 70, "Print",ExpressionUUID->"638ff4d2-537b-41c4-a688-ffa003cd6fef"],
+Cell[43226, 1102, 1058, 23, 70, "Print",ExpressionUUID->"6ab82c83-1658-4c2c-883e-ad84f3d9f18e"],
+Cell[44287, 1127, 714, 15, 70, "Print",ExpressionUUID->"1e77b595-96ff-4f78-8a37-99450232cc26"],
+Cell[45004, 1144, 722, 15, 70, "Print",ExpressionUUID->"51b18291-bcea-46b9-992a-5a33b51b8ebc"],
+Cell[45729, 1161, 744, 16, 70, "Print",ExpressionUUID->"cfa94c5e-ce1a-462e-8e87-83fe32d0c955"],
+Cell[46476, 1179, 899, 20, 70, "Print",ExpressionUUID->"50616af0-2402-4428-8422-0f3bdba9950d"],
+Cell[47378, 1201, 912, 21, 70, "Print",ExpressionUUID->"51a64192-c61a-4e03-a779-e41eeedce378"],
+Cell[48293, 1224, 754, 16, 70, "Print",ExpressionUUID->"8a7b224e-287f-4e7f-9e58-71a24e17f4c6"],
+Cell[49050, 1242, 812, 17, 70, "Print",ExpressionUUID->"af731027-f889-49ba-885c-eac1ad0a8c29"],
+Cell[49865, 1261, 934, 21, 70, "Print",ExpressionUUID->"9972923e-a4bf-4355-b94c-381ed092fcab"],
+Cell[50802, 1284, 954, 22, 70, "Print",ExpressionUUID->"355224d2-847b-4ba7-a266-baff36bf3b6b"],
+Cell[51759, 1308, 984, 22, 70, "Print",ExpressionUUID->"09c824d7-7fca-4ae6-bd20-24c0ddaacbec"],
+Cell[52746, 1332, 898, 20, 70, "Print",ExpressionUUID->"75e3ac29-838b-485b-9eda-92e960f05772"],
+Cell[53647, 1354, 886, 19, 70, "Print",ExpressionUUID->"3fb00764-5662-4f89-acad-f08b5d4b9500"],
+Cell[54536, 1375, 952, 22, 70, "Print",ExpressionUUID->"25fb9125-9f31-4b8f-9451-68eb1c0b2760"]
+}, Open  ]]
+}, Open  ]],
+Cell[55515, 1401, 198, 3, 70, "Input",ExpressionUUID->"3c31c8e3-8cc3-4932-b4e1-6ebc4aefd7ac"],
+Cell[CellGroupData[{
+Cell[55738, 1408, 331, 6, 70, "Input",ExpressionUUID->"4b26be05-e2a2-451d-82fa-37d81eb4e696"],
+Cell[56072, 1416, 752, 16, 70, "Print",ExpressionUUID->"60b94ef4-99b5-47de-8767-79ce5ba691fc"]
+}, Open  ]],
+Cell[56839, 1435, 1490, 36, 70, "Input",ExpressionUUID->"54981950-cbb8-4292-b683-55930b479dd2"],
+Cell[58332, 1473, 1036, 32, 70, "Input",ExpressionUUID->"ce3ee93e-8e77-44cf-9b1c-ab17f7cdffb4"],
+Cell[59371, 1507, 905, 26, 70, "Input",ExpressionUUID->"65fb2cc7-6112-4521-a943-94e228061031"],
+Cell[60279, 1535, 728, 21, 70, "Input",ExpressionUUID->"31bebd7c-bbb6-4d8b-b572-82c375b5918e"],
+Cell[61010, 1558, 570, 13, 70, "Input",ExpressionUUID->"a411cd48-467b-427e-a65b-19a5f04044bc"],
+Cell[61583, 1573, 383, 8, 70, "Input",ExpressionUUID->"9e317f1e-7c27-4bff-a696-dfb746bca2b7"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[62003, 1586, 160, 3, 70, "Section",ExpressionUUID->"474f59f0-e5d6-4e9a-85c8-6c5e9b811a0f"],
+Cell[62166, 1591, 2219, 58, 70, "Text",ExpressionUUID->"4bdbed3e-bd5d-4df4-aa07-6e160c782fbe"],
+Cell[CellGroupData[{
+Cell[64410, 1653, 161, 3, 70, "Subsection",ExpressionUUID->"a0024d37-fcd8-4294-8ea1-a26ba95da2c7"],
+Cell[64574, 1658, 4021, 104, 70, "Text",ExpressionUUID->"52dddbb9-1d7c-4325-9118-b9cdfc4ef201"],
+Cell[CellGroupData[{
+Cell[68620, 1766, 559, 11, 70, "Input",ExpressionUUID->"67b516ef-8f9f-41f2-8152-f881af848da5"],
+Cell[69182, 1779, 700, 15, 70, "Print",ExpressionUUID->"bb9683dc-4c8e-43d9-855c-c314aa6f459f"]
+}, Open  ]],
+Cell[69897, 1797, 1020, 25, 70, "Input",ExpressionUUID->"d427edec-16d3-4665-9892-a0ce64a1796c"],
+Cell[CellGroupData[{
+Cell[70942, 1826, 855, 25, 70, "Input",ExpressionUUID->"978f57d6-27ae-47dd-b669-9d7a42344aa6"],
+Cell[71800, 1853, 271, 4, 70, "Output",ExpressionUUID->"1be721d8-01ce-492c-9bb8-47b7da94e2f8"],
+Cell[72074, 1859, 273, 4, 70, "Output",ExpressionUUID->"a8558527-2158-423d-a213-a6ddfbdadd79"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[72384, 1868, 508, 13, 70, "Input",ExpressionUUID->"9da5ce76-eda8-4b5a-a08e-f4b191d08815"],
+Cell[72895, 1883, 824, 28, 70, "Output",ExpressionUUID->"3bbcdb0a-7443-4603-97c8-8377d7cfad21"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[73756, 1916, 384, 9, 70, "Input",ExpressionUUID->"2c7fd37c-99cd-42e0-8273-07472d3588a9"],
+Cell[74143, 1927, 393, 10, 70, "Output",ExpressionUUID->"065ac5f9-d522-42a7-9022-6e196ca24722"],
+Cell[74539, 1939, 844, 28, 70, "Output",ExpressionUUID->"4a55bc93-56b8-428a-8aaf-d9de669f9c60"]
+}, Open  ]],
+Cell[75398, 1970, 2833, 72, 70, "Text",ExpressionUUID->"605efd42-20f3-4374-b2c7-512fb92964af"],
+Cell[CellGroupData[{
+Cell[78256, 2046, 721, 19, 70, "Input",ExpressionUUID->"09691f95-e2ef-4411-a41b-a7032f1745d1"],
+Cell[78980, 2067, 8214, 218, 70, "Output",ExpressionUUID->"754425b2-4143-4f60-b58f-74fe61856b88"]
+}, Open  ]],
+Cell[87209, 2288, 295, 6, 70, "Text",ExpressionUUID->"d8a94e22-935f-4534-9fbf-8cac011938b8"],
+Cell[87507, 2296, 1527, 47, 70, "Input",ExpressionUUID->"45baff91-85b9-42ed-8383-67dcd7d5b143"],
+Cell[CellGroupData[{
+Cell[89059, 2347, 672, 16, 70, "Input",ExpressionUUID->"03bc5b04-fef7-4cbc-8814-ada3a17291e5"],
+Cell[89734, 2365, 2601, 85, 70, "Output",ExpressionUUID->"42c8440f-63d9-4d09-a45f-7e22e0d0280e"],
+Cell[92338, 2452, 1614, 52, 70, "Output",ExpressionUUID->"223a42fc-31d4-4c86-902b-09eda32232b9"],
+Cell[93955, 2506, 1114, 38, 70, "Output",ExpressionUUID->"46d97fcf-fa43-4eb9-b573-73210a31a312"],
+Cell[95072, 2546, 1817, 65, 70, "Output",ExpressionUUID->"38d435e6-25bf-4d41-bff2-93babd8dd417"]
+}, Open  ]],
+Cell[96904, 2614, 567, 14, 70, "Text",ExpressionUUID->"be617800-dd18-4bc6-aaac-7aecb5d80118"],
+Cell[97474, 2630, 1176, 29, 70, "Text",ExpressionUUID->"707d2090-b041-4f97-8a28-9bd7ca926571"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[98687, 2664, 173, 3, 70, "Subsection",ExpressionUUID->"a6011b13-917c-4790-80d6-ccbe1304fa48"],
+Cell[98863, 2669, 1871, 47, 70, "Text",ExpressionUUID->"95d0820e-88b9-4929-ab4e-301eccb55685"],
+Cell[CellGroupData[{
+Cell[100759, 2720, 1602, 47, 70, "Input",ExpressionUUID->"33e25077-08c7-4898-a158-706d44d158bd"],
+Cell[102364, 2769, 258, 4, 70, "Output",ExpressionUUID->"c20f2870-061b-4003-bdec-7c47c29e9469"],
+Cell[102625, 2775, 258, 4, 70, "Output",ExpressionUUID->"522e7089-a5b6-47f7-97f3-21245cc80ea6"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[102920, 2784, 335, 8, 70, "Input",ExpressionUUID->"547dd5bc-040e-4ce1-bfaf-39b43188d43d"],
+Cell[103258, 2794, 7327, 199, 70, "Output",ExpressionUUID->"6df6770c-e243-4b09-83cc-a5a7af3185d8"]
+}, Open  ]],
+Cell[110600, 2996, 964, 24, 70, "Text",ExpressionUUID->"e89a2117-0cf5-4bca-94d8-83e017503803"],
+Cell[CellGroupData[{
+Cell[111589, 3024, 645, 18, 70, "Input",ExpressionUUID->"493cad46-bb2c-4378-b81a-e0a3463eb02b"],
+Cell[112237, 3044, 7327, 199, 70, "Output",ExpressionUUID->"ef788d38-fb5b-418f-9283-2fc81c1b9b5d"]
+}, Open  ]],
+Cell[119579, 3246, 2360, 56, 70, "Text",ExpressionUUID->"16a2bc13-c8a1-40a7-80fb-00bea0e12c7f"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[121976, 3307, 202, 3, 70, "Subsection",ExpressionUUID->"74b3f7a2-1159-4a00-8b84-d7ba4b5e3061"],
+Cell[122181, 3312, 2576, 69, 70, "Text",ExpressionUUID->"e09b2aea-38aa-44f0-9023-df2d1cb6fa75"],
+Cell[CellGroupData[{
+Cell[124782, 3385, 296, 7, 70, "Input",ExpressionUUID->"8132a89d-8030-41ab-b64d-7ee61df84107"],
+Cell[125081, 3394, 8732, 233, 70, "Output",ExpressionUUID->"f3e35d13-6a2a-4244-9484-a6c420fddfe5"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[133850, 3632, 418, 11, 70, "Input",ExpressionUUID->"8d8d5d5a-6bdd-4f19-bc5b-bb54404be8d6"],
+Cell[134271, 3645, 171, 2, 70, "Output",ExpressionUUID->"221d47f3-a48a-4cb2-adb8-cf89f86829a5"]
+}, Open  ]],
+Cell[134457, 3650, 213, 5, 70, "Text",ExpressionUUID->"e4a42750-e786-4bd4-a79e-c731b80f8e50"]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
