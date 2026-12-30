@@ -8,11 +8,11 @@ redirect_from:
   - /about.html
 ---
 
-Hi. Welcome to my homepage. I'm Tangchao Liu, a graduated master student. During the academic year 2022/2023, I was trained in the Theoretical Physics track of the master second year (M2) program [International Centre for Fundamental Physics (ICFP)](https://www.phys.ens.fr/en/formations/m2-icfp) in Paris, France, led by École Normale Supérieure and jointly organized by several other institutes in the Grand Paris region, including Université Paris-Saclay from which I obtained a first master degree. In 2023/2024 I finished the study in M2 [ High Energy Physics](https://portail.polytechnique.edu/hep/en/programme/programme-lecole-polytechnique/program-m2-ecole-polytechnique-2023-2024) program at École Polytechnique in Palaiseau, France. From October 2024 to August 2025, I was a free mover student at Universität Leipzig and worked as a research assistant in the [Elementary Particle Theory Group](https://www.physik.uni-leipzig.de/index.php?id=tet) in [Institut für Theoretische Physik](https://www.physik.uni-leipzig.de) in Leipzig, Germany. 
+Hi. Welcome to my homepage. I'm Tangchao Liu, a graduated master student. I obtained my first master's degree in theoretical physics from Université Paris-Saclay in 2023, with the second year in a joint program led by École Normale Supérieure in Paris. In the summer of 2024 I obtained my second master's degree from the [ High Energy Physics](https://portail.polytechnique.edu/hep/en/programme/programme-lecole-polytechnique/program-m2-ecole-polytechnique-2023-2024) program at Institut Polytechnique de Paris in Palaiseau, France. From October 2024 to August 2025, I was visiting the Institute of Theoretical Physics at Universität Leipzig and was working on gravitational self-force during my visit. 
 
-I'm mainly interested in theoretical and mathematical studies on General Relativity and gravitation. The specific topics that appeal to me the most include modelling the waveforms of compact-object binary systems, geometry of black hole and cosmological spacetimes, as well as perturbations of them. 
+I'm mainly interested in theoretical and mathematical studies on General Relativity and gravitation. The specific topics that appeal to me the most include modelling the waveforms of compact-object binary systems, geometry of black-hole and cosmological spacetimes, as well as perturbations of them. 
 
-This site is constructed to share some of the works done during my research and study of the aforementioned subjects. They can be for both research and pedagogical purposes.  
+This site is constructed to share some of the works done during my research and my study of the aforementioned subjects. They can be for both research and pedagogical purposes.  
 
  
 
