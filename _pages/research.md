@@ -7,7 +7,7 @@ redirect_from:
   - /research
 ---
 
-Around the years 2021 and 2022, after a first research experience as undergraduate research project, I was interested in a broad spectrum of theoretical physics. After taking the General Relativity (GR) courses in Université Paris-Saclay and ENS in Paris, my interest converged to the science of gravitation and cosmology. I first worked in the Virgo group in the lab [APC](https://apc.u-paris.fr/APC_CS/) in Paris for an internship in 2023, before finally (re)entering the theoretical GR community by working as an intern at [LUTH](https://luth.obspm.fr/?lang=fr) in 2024. These experiences all contributed to forming my scientific culture, research style and an overall understanding of the development of modern physics. 
+My research as a student from 2020 to 2024 is shown in this page. The results were not enough to lead to publications, but might still be of interest to some (hopefully). 
 
 ## The first law of mechanics for multipolar particle binary systems
 - Master thesis for M2 HEP (2023/2024) at École Polytechnique
